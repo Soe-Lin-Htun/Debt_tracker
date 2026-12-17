@@ -1,0 +1,2807 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>အကြွေးစာရင်း</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.08), transparent 44%),
+                 radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.06), transparent 40%);
+      --surface: #ffffff;
+      --surface-subtle: #f1f4f9;
+      --surface-hover: #f8faff;
+      --drawer-bg: #f8fafc;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --primary-ring: rgba(37, 99, 235, 0.16);
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.24);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(59, 130, 246, 0.14), transparent 45%),
+                 radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.1), transparent 42%);
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --surface-hover: #172033;
+      --drawer-bg: #0f172a;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.15);
+      --primary-border: rgba(59, 130, 246, 0.35);
+      --primary-ring: rgba(59, 130, 246, 0.25);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.32);
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(52, 211, 153, 0.32);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --warning-border: rgba(251, 191, 36, 0.32);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Myanmar", "Padauk", sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px 84px;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -3px rgba(37, 99, 235, 0.38);
+    }
+
+    .header h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .header-subtitle {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn:active {
+      transform: scale(0.975);
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border-color: #1d4ed8;
+      color: #fff;
+      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+      border-color: #1e40af;
+    }
+
+    .btn-success-soft {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+      box-shadow: none;
+    }
+
+    .btn-success-soft:hover {
+      filter: brightness(0.96);
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+      box-shadow: none;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn.danger:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    /* Compact Summary Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .summary-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .summary-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .summary-icon.debt {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .summary-icon.items-tone {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .summary-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .summary-value {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Filter & Search Bar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pills {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      color: var(--text);
+      background: var(--surface-subtle);
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    textarea.input {
+      resize: vertical;
+      min-height: 84px;
+      line-height: 1.5;
+    }
+
+    .search-box .input {
+      padding-left: 36px;
+      padding-right: 32px;
+      background: var(--surface-hover);
+    }
+
+    .search-box .input:focus {
+      background: var(--surface);
+    }
+
+    .input:focus,
+    .select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    .date-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex: 1;
+      min-width: 145px;
+    }
+
+    .date-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      padding: 4px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .sort-select {
+      width: auto;
+      min-width: 155px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* List utility strip */
+    .list-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 0 4px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .list-meta-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+
+    .link-btn:hover {
+      background: var(--primary-soft);
+    }
+
+    /* Grouped Accordion List */
+    .group-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .group-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .group-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .group-card.open {
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .group-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text);
+      transition: background 0.15s ease;
+    }
+
+    .group-header:hover {
+      background: var(--surface-hover);
+    }
+
+    .group-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .group-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .group-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .group-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .item-debt-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .item-debt-badge.none {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .catalog-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .progress-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .progress-track {
+      width: 54px;
+      height: 5px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .group-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .group-amount {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      padding: 4px 10px;
+      border-radius: 9px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .group-amount.settled {
+      color: var(--success);
+      background: var(--success-soft);
+      border-color: var(--success-border);
+    }
+
+    .chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .group-card.open .chevron {
+      transform: rotate(180deg);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .group-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--drawer-bg);
+      padding: 10px 12px 12px;
+    }
+
+    .group-card.open .group-drawer {
+      display: block;
+    }
+
+    .drawer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .drawer-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .entries-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .entry-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .entry-item.is-settled {
+      border-left-color: var(--success);
+      opacity: 0.88;
+    }
+
+    .entry-main {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .entry-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .entry-item-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .entry-date {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      padding: 2px 7px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .entry-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+      word-break: break-word;
+      white-space: pre-line;
+    }
+
+    .entry-amounts {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entry-amounts > span {
+      white-space: nowrap;
+    }
+
+    .entry-rem {
+      font-weight: 800;
+      color: var(--danger);
+    }
+
+    .entry-rem.zero {
+      color: var(--success);
+    }
+
+    .entry-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .entry-actions .btn-sm {
+      padding: 4px 9px;
+      font-size: 0.76rem;
+    }
+
+    .entry-actions .icon-btn {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 42px 22px;
+      text-align: center;
+      color: var(--muted);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .empty-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .empty-state p {
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text-secondary);
+    }
+
+    /* Bottom Import / Export Card */
+    .io-section {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .io-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .io-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 478px;
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-hover);
+    }
+
+    .modal-title {
+      font-size: 1.03rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--surface-hover);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .field-row-inline {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Combobox */
+    .combo-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .combo-list {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      max-height: 196px;
+      overflow-y: auto;
+      z-index: 30;
+      display: none;
+    }
+
+    .combo-list.open {
+      display: block;
+    }
+
+    .combo-option {
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.12s ease;
+    }
+
+    .combo-option:hover,
+    .combo-option.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .combo-empty {
+      padding: 11px 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Saved Items CRUD List inside Modal */
+    .catalog-add-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .catalog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .catalog-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-hover);
+    }
+
+    .catalog-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .catalog-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      background: var(--surface-hover);
+    }
+
+    .radio-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .radio-card input {
+      margin-top: 3px;
+    }
+
+    .radio-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .radio-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Toast with Undo */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 15px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      max-width: calc(100vw - 32px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast-undo {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast-undo:hover {
+      background: var(--primary-hover);
+    }
+
+    .error-text {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--danger);
+      min-height: 18px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 14px 12px 76px;
+      }
+      .summary-strip {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .header {
+        padding: 12px 14px;
+        border-radius: var(--radius-lg);
+      }
+      .header h1 {
+        font-size: 1.18rem;
+      }
+      .sort-select {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="title-wrap">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+        </div>
+        <div>
+          <h1>အကြွေးစာရင်း</h1>
+          <div class="header-subtitle">အကြွေးမှတ်တမ်းနှင့် ပစ္စည်းစာရင်း စီမံခန့်ခွဲမှု</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="အလင်း / အမှောင် ပြောင်းရန်" aria-label="အလင်း / အမှောင် ပြောင်းရန်">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="btn" id="openCatalogBtn" title="ပစ္စည်းထည့် / စီမံရန်">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/>
+            <path d="M12 22V12"/>
+          </svg>
+          <span>ပစ္စည်းထည့်</span>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="openAddDebtBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/>
+            <path d="M12 5v14"/>
+          </svg>
+          <span>အကြွေးထည့်</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Compact Summary Strip -->
+    <section class="summary-strip" aria-label="အကျဉ်းချုပ်">
+      <div class="summary-card">
+        <div class="summary-icon debt">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v12"/>
+            <path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="summary-label">စုစုပေါင်း ကျန်ငွေ</div>
+          <div class="summary-value" id="summaryTotalDebt">0 ကျပ်</div>
+          <div class="summary-sub" id="summaryPaidInfo">ဆပ်ပြီး: 0 ကျပ်</div>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div>
+          <div class="summary-label">ကျန်ရှိသော လူ / ဆိုင်</div>
+          <div class="summary-value" id="summaryPersonCount">0</div>
+          <div class="summary-sub" id="summaryEntryCount">မှတ်တမ်း: 0 ခု</div>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon items-tone">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m7.5 4.27 9 5.15"/>
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/>
+            <path d="M12 22V12"/>
+          </svg>
+        </div>
+        <div>
+          <div class="summary-label">သိမ်းထားသော ပစ္စည်း</div>
+          <div class="summary-value" id="summaryItemCount">0</div>
+          <div class="summary-sub">ရွေးချယ်ရန် အဆင်သင့်</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Search Bar -->
+    <section class="toolbar" aria-label="ရှာဖွေရန်နှင့် စစ်ထုတ်ရန်">
+      <div class="toolbar-top">
+        <div class="pills" role="tablist">
+          <button type="button" class="pill active" data-filter="unpaid" id="pillUnpaid">မကျေသေး</button>
+          <button type="button" class="pill" data-filter="partial" id="pillPartial">တစ်ပိုင်းဆပ်ပြီး</button>
+          <button type="button" class="pill" data-filter="all" id="pillAll">အားလုံး</button>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+          </span>
+          <input type="text" class="input" id="searchInput" placeholder="နာမည်၊ ပစ္စည်း သို့မဟုတ် မှတ်ချက် ရှာရန်..." />
+          <button type="button" class="search-clear" id="searchClearBtn" title="ရှာဖွေမှု ရှင်းရန်" aria-label="ရှာဖွေမှု ရှင်းရန်">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="date-field">
+          <span class="date-tag">မှ</span>
+          <input type="date" class="input" id="dateFrom" aria-label="စတင်ရက်စွဲ" />
+        </div>
+        <div class="date-field">
+          <span class="date-tag">ထိ</span>
+          <input type="date" class="input" id="dateTo" aria-label="ပြီးဆုံးရက်စွဲ" />
+        </div>
+        <select class="select sort-select" id="sortSelect" aria-label="စီစဉ်ရန်">
+          <option value="amount_desc">ကျန်ငွေ အများဆုံးမှ အနည်းဆုံး</option>
+          <option value="amount_asc">ကျန်ငွေ အနည်းဆုံးမှ အများဆုံး</option>
+          <option value="name_asc">နာမည် (က - အ)</option>
+          <option value="recent_desc">နောက်ဆုံးရက်စွဲ အလိုက်</option>
+        </select>
+        <button type="button" class="btn btn-sm" id="clearFiltersBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+          <span>ရှင်းရန်</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- List Utility Bar -->
+    <div class="list-meta-bar" id="listMetaBar">
+      <span id="filteredSummaryText">ပြသနေသော စာရင်း: 0</span>
+      <div class="list-meta-actions" id="expandCollapseActions" style="display:none;">
+        <button type="button" class="link-btn" id="expandAllBtn">အားလုံး ဖွင့်ရန်</button>
+        <span>·</span>
+        <button type="button" class="link-btn" id="collapseAllBtn">အားလုံး ပိတ်ရန်</button>
+      </div>
+    </div>
+
+    <!-- Grouped List -->
+    <main id="groupedListContainer" class="group-list"></main>
+
+    <!-- Bottom Import / Export -->
+    <footer class="io-section">
+      <div class="io-label">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"/>
+          <path d="m8 11 4 4 4-4"/>
+          <path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/>
+        </svg>
+        <span>ဒေတာ အရန်သိမ်း / ပြန်ထည့်</span>
+      </div>
+      <div class="io-buttons">
+        <button type="button" class="btn btn-sm" id="exportJsonBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>JSON ထုတ်ရန်</span>
+        </button>
+        <button type="button" class="btn btn-sm" id="exportCsvBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="16" y2="17"/>
+          </svg>
+          <span>CSV ထုတ်ရန်</span>
+        </button>
+        <button type="button" class="btn btn-sm" id="importJsonTriggerBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span>JSON ထည့်ရန်</span>
+        </button>
+        <input type="file" id="importJsonFile" accept="application/json,.json" style="display:none" />
+      </div>
+    </footer>
+  </div>
+
+  <!-- Item Catalog Modal -->
+  <div class="modal-backdrop" id="catalogModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="catalogModalTitle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/>
+            <path d="M12 22V12"/>
+          </svg>
+          <span>ပစ္စည်းစာရင်း စီမံရန်</span>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="catalogModal" aria-label="ပိတ်ရန်">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="catalog-add-form" id="addCatalogItemForm">
+          <input type="text" class="input" id="newCatalogItemInput" placeholder="ပစ္စည်းအမည် ထည့်ရန် (ဥပမာ - ဆန်၊ ဆီ)..." />
+          <button type="submit" class="btn btn-primary btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/><path d="M12 5v14"/>
+            </svg>
+            <span>ထည့်</span>
+          </button>
+        </form>
+        <div class="error-text" id="catalogError"></div>
+        <div class="catalog-list" id="catalogList"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm" data-close-modal="catalogModal">ပိတ်ရန်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Debt Modal -->
+  <div class="modal-backdrop" id="debtModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="debtModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="debtModalTitle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14"/><path d="M5 12h14"/>
+          </svg>
+          <span id="debtModalTitleText">အကြွေးထည့်ရန်</span>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="debtModal" aria-label="ပိတ်ရန်">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="debtForm">
+        <div class="modal-body">
+          <input type="hidden" id="editingDebtId" />
+
+          <div class="field">
+            <label for="personInput">လူ / ဆိုင် နာမည်</label>
+            <div class="combo-wrap">
+              <input type="text" class="input" id="personInput" autocomplete="off" placeholder="နာမည် ရိုက်ထည့်ပါ သို့မဟုတ် ရွေးပါ..." required />
+              <div class="combo-list" id="personSuggestions"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="itemComboInput">ပစ္စည်း (သိမ်းထားသော ပစ္စည်းစာရင်းမှ ရွေးရန်)</label>
+            <div class="combo-wrap">
+              <input type="text" class="input" id="itemComboInput" autocomplete="off" placeholder="ပစ္စည်း ရှာပြီး ရွေးပါ..." required />
+              <div class="combo-list" id="itemComboList"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="amountInput">ငွေပမာဏ (ကျပ်)</label>
+            <input type="number" class="input" id="amountInput" min="1" step="any" placeholder="0" required />
+            <div class="quick-chips" aria-label="မြန်မြန်ထည့်ရန် ပမာဏများ">
+              <button type="button" class="chip-btn" data-add-amount="1000">+1,000</button>
+              <button type="button" class="chip-btn" data-add-amount="5000">+5,000</button>
+              <button type="button" class="chip-btn" data-add-amount="10000">+10,000</button>
+              <button type="button" class="chip-btn" data-add-amount="50000">+50,000</button>
+              <button type="button" class="chip-btn" data-clear-amount="true">ရှင်း</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dateInput">ရက်စွဲ</label>
+            <input type="date" class="input" id="dateInput" required />
+          </div>
+
+          <div class="field">
+            <label for="noteInput">မှတ်ချက် (ရွေးချယ်ရန်)</label>
+            <textarea class="input" id="noteInput" rows="3" placeholder="အသေးစိတ် မှတ်ချက်များ ရေးရန်..."></textarea>
+          </div>
+
+          <div class="error-text" id="debtFormError"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm" data-close-modal="debtModal">မလုပ်တော့ပါ</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="saveDebtBtn">သိမ်းဆည်းရန်</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Partial Payment Modal -->
+  <div class="modal-backdrop" id="payModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="payModalTitle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="14" x="2" y="5" rx="2"/>
+            <line x1="2" x2="22" y1="10" y2="10"/>
+          </svg>
+          <span>တစ်ပိုင်းဆပ်ရန်</span>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="payModal" aria-label="ပိတ်ရန်">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="payForm">
+        <div class="modal-body">
+          <input type="hidden" id="payDebtId" />
+          <div id="payInfoText" style="font-size:0.9rem; font-weight:700; color:var(--text-secondary);"></div>
+          <div class="field">
+            <label for="payAmountInput">ဆပ်မည့် ပမာဏ (ကျပ်)</label>
+            <input type="number" class="input" id="payAmountInput" min="1" step="any" required />
+            <div class="quick-chips" id="payQuickChips"></div>
+          </div>
+          <div class="error-text" id="payFormError"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm" data-close-modal="payModal">မလုပ်တော့ပါ</button>
+          <button type="submit" class="btn btn-success-soft btn-sm">ငွေဆပ်မည်</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Import Mode Modal -->
+  <div class="modal-backdrop" id="importModeModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importModeTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="importModeTitle">JSON ဒေတာ ထည့်သွင်းပုံ ရွေးရန်</div>
+        <button type="button" class="icon-btn" data-close-modal="importModeModal" aria-label="ပိတ်ရန်">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="importPreviewSummary" style="font-size:0.86rem; font-weight:700; color:var(--text-secondary);"></div>
+        <div class="radio-group">
+          <label class="radio-card">
+            <input type="radio" name="importMode" value="merge" checked />
+            <div>
+              <div class="radio-title">လက်ရှိဒေတာနှင့် ပေါင်းထည့်မည် (Merge)</div>
+              <div class="radio-desc">ရှိပြီးသား မှတ်တမ်းများကို မဖျက်ဘဲ ဖိုင်ထဲမှ ဒေတာများကို ထပ်ပေါင်းပါမည်။</div>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="importMode" value="replace" />
+            <div>
+              <div class="radio-title">လက်ရှိဒေတာကို အစားထိုးမည် (Replace)</div>
+              <div class="radio-desc">လက်ရှိ အကြွေးစာရင်းနှင့် ပစ္စည်းစာရင်းကို ဖိုင်ထဲမှ ဒေတာဖြင့် အစားထိုးပါမည်။</div>
+            </div>
+          </label>
+        </div>
+        <div class="error-text" id="importModeError"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm" data-close-modal="importModeModal">မလုပ်တော့ပါ</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirmImportBtn">ထည့်သွင်းမည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast with Undo -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastMessage"></span>
+    <button type="button" class="toast-undo" id="toastUndoBtn" style="display:none;">ပြန်ယူရန်</button>
+  </div>
+
+  <script>
+    (function () {
+      const DEBTS_KEY = 'myanmar_debt_tracker_grouped_v1';
+      const ITEMS_KEY = 'myanmar_debt_items_v1';
+      const THEME_KEY = 'myanmar_debt_theme_v1';
+
+      let debts = loadJson(DEBTS_KEY, []);
+      let items = loadJson(ITEMS_KEY, ['ဆန်', 'ဆီ', 'ကြက်ဥ', 'အသား']);
+
+      let activeFilter = 'unpaid';
+      let searchQuery = '';
+      let dateFrom = '';
+      let dateTo = '';
+      let sortBy = 'amount_desc';
+      let expandedPersons = new Set();
+      let editingCatalogIndex = null;
+      let lastUndoSnapshot = null;
+      let toastTimer = null;
+      let pendingImportPayload = null;
+      let currentPayRemaining = 0;
+
+      function initTheme() {
+        const saved = localStorage.getItem(THEME_KEY);
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        applyTheme(theme);
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem(THEME_KEY, theme);
+        const sun = document.getElementById('themeIconSun');
+        const moon = document.getElementById('themeIconMoon');
+        if (theme === 'dark') {
+          sun.style.display = 'inline';
+          moon.style.display = 'none';
+        } else {
+          sun.style.display = 'none';
+          moon.style.display = 'inline';
+        }
+      }
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveDebts() {
+        localStorage.setItem(DEBTS_KEY, JSON.stringify(debts));
+      }
+
+      function saveItems() {
+        localStorage.setItem(ITEMS_KEY, JSON.stringify(items));
+      }
+
+      function formatKyat(num) {
+        const val = Number(num) || 0;
+        return val.toLocaleString('en-US') + ' ကျပ်';
+      }
+
+      function todayStr() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getInitialGlyph(name) {
+        const clean = (name || '').trim();
+        return clean ? clean.slice(0, 1) : '?';
+      }
+
+      function getRemaining(entry) {
+        return Math.max(0, (Number(entry.amount) || 0) - (Number(entry.paid) || 0));
+      }
+
+      function getItemDebtStats(itemName) {
+        const targetLower = String(itemName || '').trim().toLowerCase();
+        const debtorSet = new Set();
+        let remainingSum = 0;
+
+        for (const d of debts) {
+          const rem = getRemaining(d);
+          if (rem <= 0) continue;
+          if (String(d.item || '').trim().toLowerCase() === targetLower) {
+            const p = (d.person || '').trim() || 'အမည်မသိ';
+            debtorSet.add(p);
+            remainingSum += rem;
+          }
+        }
+
+        return {
+          personCount: debtorSet.size,
+          remainingSum
+        };
+      }
+
+      function renderItemDebtBadgeHtml(itemName) {
+        const stats = getItemDebtStats(itemName);
+        if (stats.personCount > 0) {
+          return `<span class="item-debt-badge" title="ကျန်ငွေ: ${escapeHtml(formatKyat(stats.remainingSum))}">${stats.personCount} ဦး အကြွေးကျန်</span>`;
+        }
+        return `<span class="item-debt-badge none">0 ဦး</span>`;
+      }
+
+      function showToast(message, undoData = null) {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toastMessage');
+        const undoBtn = document.getElementById('toastUndoBtn');
+
+        msgEl.textContent = message;
+        lastUndoSnapshot = undoData;
+        undoBtn.style.display = undoData ? 'inline-flex' : 'none';
+
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+          lastUndoSnapshot = null;
+        }, 5500);
+      }
+
+      document.getElementById('toastUndoBtn').addEventListener('click', () => {
+        if (!lastUndoSnapshot) return;
+        debts = lastUndoSnapshot.debts;
+        items = lastUndoSnapshot.items;
+        saveDebts();
+        saveItems();
+        lastUndoSnapshot = null;
+        document.getElementById('toast').classList.remove('show');
+        renderAll();
+      });
+
+      function cleanupPaidEntries(deletedEntriesCollector = []) {
+        const remainingDebts = [];
+        for (const d of debts) {
+          if (getRemaining(d) <= 0) {
+            deletedEntriesCollector.push(d);
+          } else {
+            remainingDebts.push(d);
+          }
+        }
+        debts = remainingDebts;
+        saveDebts();
+        return deletedEntriesCollector;
+      }
+
+      function getFilteredEntries() {
+        return debts.filter((d) => {
+          const rem = getRemaining(d);
+          const paid = Number(d.paid) || 0;
+
+          if (activeFilter === 'unpaid' && rem <= 0) return false;
+          if (activeFilter === 'partial' && (rem <= 0 || paid <= 0)) return false;
+
+          if (dateFrom && (d.date || '') < dateFrom) return false;
+          if (dateTo && (d.date || '') > dateTo) return false;
+
+          if (searchQuery.trim()) {
+            const q = searchQuery.trim().toLowerCase();
+            const hay = `${d.person || ''} ${d.item || ''} ${d.note || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+
+          return true;
+        });
+      }
+
+      function groupEntriesByPerson(entries) {
+        const map = new Map();
+        for (const entry of entries) {
+          const name = (entry.person || '').trim() || 'အမည်မသိ';
+          if (!map.has(name)) {
+            map.set(name, {
+              person: name,
+              entries: [],
+              totalRemaining: 0,
+              totalAmount: 0,
+              totalPaid: 0,
+              latestDate: ''
+            });
+          }
+          const grp = map.get(name);
+          const rem = getRemaining(entry);
+          const amt = Number(entry.amount) || 0;
+          const paid = Math.min(amt, Number(entry.paid) || 0);
+
+          grp.entries.push(entry);
+          grp.totalRemaining += rem;
+          grp.totalAmount += amt;
+          grp.totalPaid += paid;
+          if ((entry.date || '') > grp.latestDate) {
+            grp.latestDate = entry.date || '';
+          }
+        }
+
+        const groups = Array.from(map.values());
+        for (const g of groups) {
+          g.entries.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+        }
+
+        groups.sort((a, b) => {
+          if (sortBy === 'amount_asc') {
+            return a.totalRemaining - b.totalRemaining || a.person.localeCompare(b.person, 'my');
+          }
+          if (sortBy === 'name_asc') {
+            return a.person.localeCompare(b.person, 'my') || b.totalRemaining - a.totalRemaining;
+          }
+          if (sortBy === 'recent_desc') {
+            return (b.latestDate || '').localeCompare(a.latestDate || '') || b.totalRemaining - a.totalRemaining;
+          }
+          return b.totalRemaining - a.totalRemaining || a.person.localeCompare(b.person, 'my');
+        });
+
+        return groups;
+      }
+
+      function renderSummary() {
+        const totalDebt = debts.reduce((sum, d) => sum + getRemaining(d), 0);
+        const totalPaid = debts.reduce((sum, d) => sum + Math.min(Number(d.amount) || 0, Number(d.paid) || 0), 0);
+        const unpaidPersons = new Set(
+          debts.filter((d) => getRemaining(d) > 0).map((d) => (d.person || '').trim())
+        );
+
+        document.getElementById('summaryTotalDebt').textContent = formatKyat(totalDebt);
+        document.getElementById('summaryPaidInfo').textContent = `ဆပ်ပြီး: ${formatKyat(totalPaid)}`;
+        document.getElementById('summaryPersonCount').textContent = unpaidPersons.size;
+        document.getElementById('summaryEntryCount').textContent = `မှတ်တမ်း: ${debts.length} ခု`;
+        document.getElementById('summaryItemCount').textContent = items.length;
+      }
+
+      function renderGroupedList() {
+        const container = document.getElementById('groupedListContainer');
+        const filtered = getFilteredEntries();
+        const groups = groupEntriesByPerson(filtered);
+
+        const metaText = document.getElementById('filteredSummaryText');
+        const expandActions = document.getElementById('expandCollapseActions');
+
+        const filteredRemainingSum = filtered.reduce((s, d) => s + getRemaining(d), 0);
+        metaText.textContent = `${groups.length} ဦး / ဆိုင် · မှတ်တမ်း ${filtered.length} ခု · ကျန်ငွေ ${formatKyat(filteredRemainingSum)}`;
+        expandActions.style.display = groups.length > 0 ? 'flex' : 'none';
+
+        if (groups.length === 0) {
+          const hasActiveFilter = Boolean(searchQuery.trim() || dateFrom || dateTo || activeFilter !== 'unpaid');
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+              </div>
+              <p>${hasActiveFilter ? 'စစ်ထုတ်မှုနှင့် ကိုက်ညီသော မှတ်တမ်း မတွေ့ပါ။' : 'ပြသရန် အကြွေးမှတ်တမ်း မရှိပါ။'}</p>
+              ${
+                hasActiveFilter
+                  ? `<button type="button" class="btn btn-sm" id="emptyResetBtn">စစ်ထုတ်မှု ရှင်းရန်</button>`
+                  : `<button type="button" class="btn btn-primary btn-sm" id="emptyAddBtn">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"/><path d="M12 5v14"/>
+                      </svg>
+                      <span>အကြွေးထည့်ရန်</span>
+                    </button>`
+              }
+            </div>
+          `;
+          const emptyAddBtn = document.getElementById('emptyAddBtn');
+          if (emptyAddBtn) {
+            emptyAddBtn.addEventListener('click', () => openDebtModal());
+          }
+          const emptyResetBtn = document.getElementById('emptyResetBtn');
+          if (emptyResetBtn) {
+            emptyResetBtn.addEventListener('click', resetAllFilters);
+          }
+          return;
+        }
+
+        container.innerHTML = groups
+          .map((grp) => {
+            const isOpen = expandedPersons.has(grp.person) || searchQuery.trim().length > 0;
+            const settled = grp.totalRemaining <= 0;
+            const paidPct = grp.totalAmount > 0 ? Math.min(100, Math.round((grp.totalPaid / grp.totalAmount) * 100)) : 0;
+
+            const entriesHtml = grp.entries
+              .map((entry) => {
+                const rem = getRemaining(entry);
+                const amt = Number(entry.amount) || 0;
+                const paid = Math.min(amt, Number(entry.paid) || 0);
+
+                return `
+                  <div class="entry-item ${rem <= 0 ? 'is-settled' : ''}">
+                    <div class="entry-main">
+                      <div class="entry-top">
+                        <span class="entry-item-name">${escapeHtml(entry.item)}</span>
+                        <span class="entry-date">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="18" height="18" x="3" y="4" rx="2"/>
+                            <line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/>
+                            <line x1="3" x2="21" y1="10" y2="10"/>
+                          </svg>
+                          ${escapeHtml(entry.date || '')}
+                        </span>
+                      </div>
+                      ${entry.note ? `<div class="entry-note">${escapeHtml(entry.note)}</div>` : ''}
+                      <div class="entry-amounts">
+                        <span>စုစုပေါင်း: ${formatKyat(amt)}</span>
+                        <span>ဆပ်ပြီး: ${formatKyat(paid)}</span>
+                        <span class="entry-rem ${rem <= 0 ? 'zero' : ''}">ကျန်: ${formatKyat(rem)}</span>
+                      </div>
+                    </div>
+
+                    <div class="entry-actions">
+                      ${
+                        rem > 0
+                          ? `
+                        <button type="button" class="btn btn-sm btn-success-soft" data-action="partial" data-id="${escapeHtml(entry.id)}">
+                          တစ်ပိုင်းဆပ်
+                        </button>
+                        <button type="button" class="btn btn-sm btn-primary" data-action="payall-one" data-id="${escapeHtml(entry.id)}">
+                          အကြေဆပ်
+                        </button>
+                      `
+                          : ''
+                      }
+                      <button type="button" class="icon-btn" title="ပြင်ဆင်ရန်" data-action="edit" data-id="${escapeHtml(entry.id)}">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                        </svg>
+                      </button>
+                      <button type="button" class="icon-btn danger" title="ဖျက်ရန်" data-action="delete" data-id="${escapeHtml(entry.id)}">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 6h18"/>
+                          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('');
+
+            return `
+              <div class="group-card ${isOpen ? 'open' : ''}" data-person="${escapeHtml(grp.person)}">
+                <button type="button" class="group-header" data-toggle-person="${escapeHtml(grp.person)}">
+                  <div class="group-left">
+                    <div class="group-avatar">${escapeHtml(getInitialGlyph(grp.person))}</div>
+                    <div style="min-width:0;">
+                      <div class="group-name">${escapeHtml(grp.person)}</div>
+                      <div class="group-meta">
+                        <span class="badge">${grp.entries.length} ကြိမ်</span>
+                        ${
+                          paidPct > 0
+                            ? `<span class="progress-mini">
+                                <span class="progress-track"><span class="progress-fill" style="width:${paidPct}%"></span></span>
+                                <span>${paidPct}% ဆပ်ပြီး</span>
+                              </span>`
+                            : ''
+                        }
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="group-right">
+                    <div class="group-amount ${settled ? 'settled' : ''}">${formatKyat(grp.totalRemaining)}</div>
+                    <span class="chevron">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6"/>
+                      </svg>
+                    </span>
+                  </div>
+                </button>
+
+                <div class="group-drawer">
+                  <div class="drawer-toolbar">
+                    <span class="drawer-caption">အသေးစိတ် မှတ်တမ်းများ (${grp.entries.length}) · စုစုပေါင်း ${formatKyat(grp.totalAmount)}</span>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                      <button type="button" class="btn btn-sm" data-action="quick-add-person" data-person="${escapeHtml(grp.person)}">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M5 12h14"/><path d="M12 5v14"/>
+                        </svg>
+                        <span>ထပ်ထည့်</span>
+                      </button>
+                      ${
+                        grp.totalRemaining > 0
+                          ? `
+                        <button type="button" class="btn btn-sm btn-primary" data-action="payall-person" data-person="${escapeHtml(grp.person)}">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                          </svg>
+                          <span>စုစုပေါင်း အကြေဆပ်</span>
+                        </button>
+                      `
+                          : ''
+                      }
+                    </div>
+                  </div>
+                  <div class="entries-stack">
+                    ${entriesHtml}
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      document.getElementById('expandAllBtn').addEventListener('click', () => {
+        const groups = groupEntriesByPerson(getFilteredEntries());
+        groups.forEach((g) => expandedPersons.add(g.person));
+        renderGroupedList();
+      });
+
+      document.getElementById('collapseAllBtn').addEventListener('click', () => {
+        expandedPersons.clear();
+        renderGroupedList();
+      });
+
+      document.getElementById('groupedListContainer').addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-toggle-person]');
+        if (toggleBtn) {
+          const person = toggleBtn.getAttribute('data-toggle-person');
+          if (expandedPersons.has(person)) {
+            expandedPersons.delete(person);
+          } else {
+            expandedPersons.add(person);
+          }
+          renderGroupedList();
+          return;
+        }
+
+        const actionBtn = e.target.closest('[data-action]');
+        if (!actionBtn) return;
+
+        const action = actionBtn.getAttribute('data-action');
+        const id = actionBtn.getAttribute('data-id');
+        const person = actionBtn.getAttribute('data-person');
+
+        if (action === 'partial') {
+          openPayModal(id);
+        } else if (action === 'payall-one') {
+          paySingleEntryFull(id);
+        } else if (action === 'payall-person') {
+          payPersonFull(person);
+        } else if (action === 'quick-add-person') {
+          openDebtModal(null, person);
+        } else if (action === 'edit') {
+          openDebtModal(id);
+        } else if (action === 'delete') {
+          deleteSingleEntry(id);
+        }
+      });
+
+      function paySingleEntryFull(id) {
+        const target = debts.find((d) => d.id === id);
+        if (!target) return;
+
+        const snapshot = {
+          debts: JSON.parse(JSON.stringify(debts)),
+          items: [...items]
+        };
+
+        target.paid = target.amount;
+        cleanupPaidEntries();
+        renderAll();
+        showToast(`"${target.person}" ၏ "${target.item}" အကြွေး ကျေသွားသဖြင့် ဖျက်လိုက်ပါပြီ။`, snapshot);
+      }
+
+      function payPersonFull(personName) {
+        const matching = debts.filter((d) => (d.person || '').trim() === personName && getRemaining(d) > 0);
+        if (matching.length === 0) return;
+
+        const snapshot = {
+          debts: JSON.parse(JSON.stringify(debts)),
+          items: [...items]
+        };
+
+        for (const d of matching) {
+          d.paid = d.amount;
+        }
+        cleanupPaidEntries();
+        expandedPersons.delete(personName);
+        renderAll();
+        showToast(`"${personName}" ၏ အကြွေးအားလုံး ကျေသွားသဖြင့် ဖျက်လိုက်ပါပြီ။`, snapshot);
+      }
+
+      function deleteSingleEntry(id) {
+        const target = debts.find((d) => d.id === id);
+        if (!target) return;
+
+        const snapshot = {
+          debts: JSON.parse(JSON.stringify(debts)),
+          items: [...items]
+        };
+
+        debts = debts.filter((d) => d.id !== id);
+        saveDebts();
+        renderAll();
+        showToast(`"${target.person}" ၏ မှတ်တမ်းကို ဖျက်လိုက်ပါပြီ။`, snapshot);
+      }
+
+      function openPayModal(id) {
+        const entry = debts.find((d) => d.id === id);
+        if (!entry) return;
+        const rem = getRemaining(entry);
+        currentPayRemaining = rem;
+
+        document.getElementById('payDebtId').value = id;
+        document.getElementById('payInfoText').textContent =
+          `${entry.person} — ${entry.item} (လက်ကျန်: ${formatKyat(rem)})`;
+        const input = document.getElementById('payAmountInput');
+        input.value = '';
+        input.max = rem;
+        document.getElementById('payFormError').textContent = '';
+
+        const chipsWrap = document.getElementById('payQuickChips');
+        const half = Math.floor(rem / 2);
+        const presets = [];
+        if (half > 0 && half < rem) presets.push({ label: `တစ်ဝက် (${half.toLocaleString('en-US')})`, val: half });
+        if (rem >= 5000 && 5000 < rem) presets.push({ label: '5,000', val: 5000 });
+        if (rem >= 10000 && 10000 < rem) presets.push({ label: '10,000', val: 10000 });
+        presets.push({ label: `အပြည့် (${rem.toLocaleString('en-US')})`, val: rem });
+
+        chipsWrap.innerHTML = presets
+          .map((p) => `<button type="button" class="chip-btn" data-pay-preset="${p.val}">${escapeHtml(p.label)}</button>`)
+          .join('');
+
+        openModal('payModal');
+        setTimeout(() => input.focus(), 50);
+      }
+
+      document.getElementById('payQuickChips').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pay-preset]');
+        if (!btn) return;
+        document.getElementById('payAmountInput').value = btn.getAttribute('data-pay-preset');
+        document.getElementById('payFormError').textContent = '';
+      });
+
+      document.getElementById('payForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('payDebtId').value;
+        const entry = debts.find((d) => d.id === id);
+        if (!entry) return;
+
+        const rem = getRemaining(entry);
+        const payVal = Number(document.getElementById('payAmountInput').value);
+        const errEl = document.getElementById('payFormError');
+
+        if (!payVal || payVal <= 0) {
+          errEl.textContent = 'ဆပ်မည့် ပမာဏ မှန်ကန်စွာ ထည့်ပါ။';
+          return;
+        }
+        if (payVal > rem) {
+          errEl.textContent = `လက်ကျန်ငွေ (${formatKyat(rem)}) ထက် မကျော်နိုင်ပါ။`;
+          return;
+        }
+
+        const snapshot = {
+          debts: JSON.parse(JSON.stringify(debts)),
+          items: [...items]
+        };
+
+        entry.paid = (Number(entry.paid) || 0) + payVal;
+        const nowRem = getRemaining(entry);
+        closeModal('payModal');
+
+        if (nowRem <= 0) {
+          cleanupPaidEntries();
+          renderAll();
+          showToast(`"${entry.person}" ၏ "${entry.item}" အကြွေး ကျေသွားသဖြင့် ဖျက်လိုက်ပါပြီ။`, snapshot);
+        } else {
+          saveDebts();
+          renderAll();
+          showToast(`${formatKyat(payVal)} ဆပ်ပြီးပါပြီ။ လက်ကျန်: ${formatKyat(nowRem)}`, snapshot);
+        }
+      });
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        el.classList.add('open');
+        el.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('open');
+        el.setAttribute('aria-hidden', 'true');
+        if (id === 'catalogModal') {
+          editingCatalogIndex = null;
+        }
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) {
+            closeModal(backdrop.id);
+          }
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const openBackdrops = Array.from(document.querySelectorAll('.modal-backdrop.open'));
+          if (openBackdrops.length > 0) {
+            closeModal(openBackdrops[openBackdrops.length - 1].id);
+          }
+        }
+      });
+
+      function renderCatalogList() {
+        const listEl = document.getElementById('catalogList');
+        if (items.length === 0) {
+          listEl.innerHTML = `<div class="combo-empty">ပစ္စည်းစာရင်း မရှိသေးပါ။ အပေါ်တွင် ပစ္စည်းအသစ် ထည့်ပါ။</div>`;
+          return;
+        }
+
+        listEl.innerHTML = items
+          .map((itemName, idx) => {
+            if (editingCatalogIndex === idx) {
+              return `
+                <div class="catalog-row">
+                  <input type="text" class="input" id="editCatalogInput_${idx}" value="${escapeHtml(itemName)}" style="padding:6px 9px; font-size:0.86rem;" />
+                  <div class="catalog-actions">
+                    <button type="button" class="btn btn-sm btn-primary" data-cat-save="${idx}">သိမ်း</button>
+                    <button type="button" class="btn btn-sm" data-cat-cancel>မလုပ်</button>
+                  </div>
+                </div>
+              `;
+            }
+
+            return `
+              <div class="catalog-row">
+                <div class="catalog-name-wrap">
+                  <span class="catalog-name">${escapeHtml(itemName)}</span>
+                  ${renderItemDebtBadgeHtml(itemName)}
+                </div>
+                <div class="catalog-actions">
+                  <button type="button" class="icon-btn" title="ပြင်ရန်" data-cat-edit="${idx}" style="width:30px;height:30px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="icon-btn danger" title="ဖျက်ရန်" data-cat-del="${idx}" style="width:30px;height:30px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 6h18"/>
+                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      document.getElementById('openCatalogBtn').addEventListener('click', () => {
+        editingCatalogIndex = null;
+        document.getElementById('catalogError').textContent = '';
+        document.getElementById('newCatalogItemInput').value = '';
+        renderCatalogList();
+        openModal('catalogModal');
+        setTimeout(() => {
+          const inp = document.getElementById('newCatalogItemInput');
+          if (inp) inp.focus();
+        }, 60);
+      });
+
+      document.getElementById('addCatalogItemForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const input = document.getElementById('newCatalogItemInput');
+        const errEl = document.getElementById('catalogError');
+        const name = input.value.trim();
+
+        if (!name) {
+          errEl.textContent = 'ပစ္စည်းအမည် ထည့်ပါ။';
+          input.focus();
+          return;
+        }
+        const existingMatch = items.find((i) => i.toLowerCase() === name.toLowerCase());
+        if (existingMatch) {
+          errEl.textContent = 'ဤပစ္စည်းစာရင်းတွင် ရှိပြီးသား ဖြစ်ပါသည်။';
+          input.focus();
+          return;
+        }
+
+        items.push(name);
+        saveItems();
+        input.value = '';
+        errEl.textContent = '';
+        renderCatalogList();
+        renderSummary();
+        showToast(`"${name}" ပစ္စည်းစာရင်းထဲ ထည့်ပြီးပါပြီ။`);
+        input.focus();
+      });
+
+      document.getElementById('catalogList').addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-cat-edit]');
+        if (editBtn) {
+          editingCatalogIndex = Number(editBtn.getAttribute('data-cat-edit'));
+          document.getElementById('catalogError').textContent = '';
+          renderCatalogList();
+          const inp = document.getElementById(`editCatalogInput_${editingCatalogIndex}`);
+          if (inp) {
+            inp.focus();
+            inp.select();
+          }
+          return;
+        }
+
+        const cancelBtn = e.target.closest('[data-cat-cancel]');
+        if (cancelBtn) {
+          editingCatalogIndex = null;
+          document.getElementById('catalogError').textContent = '';
+          renderCatalogList();
+          return;
+        }
+
+        const saveBtn = e.target.closest('[data-cat-save]');
+        if (saveBtn) {
+          const idx = Number(saveBtn.getAttribute('data-cat-save'));
+          const inp = document.getElementById(`editCatalogInput_${idx}`);
+          const errEl = document.getElementById('catalogError');
+          const nextName = (inp ? inp.value : '').trim();
+
+          if (!nextName) {
+            errEl.textContent = 'ပစ္စည်းအမည် အလွတ်ထား၍ မရပါ။';
+            return;
+          }
+          if (items.some((item, i) => i !== idx && item.toLowerCase() === nextName.toLowerCase())) {
+            errEl.textContent = 'ဤပစ္စည်းအမည် ရှိပြီးသား ဖြစ်ပါသည်။';
+            return;
+          }
+
+          items[idx] = nextName;
+          saveItems();
+          editingCatalogIndex = null;
+          errEl.textContent = '';
+          renderCatalogList();
+          renderSummary();
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-cat-del]');
+        if (delBtn) {
+          const idx = Number(delBtn.getAttribute('data-cat-del'));
+          items.splice(idx, 1);
+          saveItems();
+          editingCatalogIndex = null;
+          renderCatalogList();
+          renderSummary();
+        }
+      });
+
+      // Add / Edit Debt Modal & Saved-Item-Only Combobox
+      const personInput = document.getElementById('personInput');
+      const personSuggestions = document.getElementById('personSuggestions');
+      const itemComboInput = document.getElementById('itemComboInput');
+      const itemComboList = document.getElementById('itemComboList');
+
+      document.getElementById('openAddDebtBtn').addEventListener('click', () => openDebtModal());
+
+      document.querySelectorAll('[data-add-amount]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const add = Number(btn.getAttribute('data-add-amount')) || 0;
+          const amtInput = document.getElementById('amountInput');
+          const cur = Number(amtInput.value) || 0;
+          amtInput.value = cur + add;
+          amtInput.focus();
+        });
+      });
+
+      document.querySelectorAll('[data-clear-amount]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const amtInput = document.getElementById('amountInput');
+          amtInput.value = '';
+          amtInput.focus();
+        });
+      });
+
+      function openDebtModal(editId = null, presetPerson = '') {
+        document.getElementById('debtFormError').textContent = '';
+        personSuggestions.classList.remove('open');
+        itemComboList.classList.remove('open');
+
+        if (editId) {
+          const entry = debts.find((d) => d.id === editId);
+          if (!entry) return;
+          document.getElementById('debtModalTitleText').textContent = 'အကြွေးမှတ်တမ်း ပြင်ဆင်ရန်';
+          document.getElementById('editingDebtId').value = entry.id;
+          personInput.value = entry.person || '';
+          itemComboInput.value = entry.item || '';
+          document.getElementById('amountInput').value = entry.amount || '';
+          document.getElementById('dateInput').value = entry.date || todayStr();
+          document.getElementById('noteInput').value = entry.note || '';
+        } else {
+          document.getElementById('debtModalTitleText').textContent = 'အကြွေးထည့်ရန်';
+          document.getElementById('editingDebtId').value = '';
+          personInput.value = presetPerson || '';
+          itemComboInput.value = '';
+          document.getElementById('amountInput').value = '';
+          document.getElementById('dateInput').value = todayStr();
+          document.getElementById('noteInput').value = '';
+        }
+
+        openModal('debtModal');
+        setTimeout(() => {
+          if (presetPerson) {
+            itemComboInput.focus();
+          } else {
+            personInput.focus();
+          }
+        }, 50);
+      }
+
+      function renderPersonSuggestions() {
+        const q = personInput.value.trim().toLowerCase();
+        const names = Array.from(new Set(debts.map((d) => (d.person || '').trim()).filter(Boolean)));
+        const matches = q ? names.filter((n) => n.toLowerCase().includes(q)) : names;
+
+        if (matches.length === 0) {
+          personSuggestions.classList.remove('open');
+          return;
+        }
+
+        personSuggestions.innerHTML = matches
+          .map((name) => {
+            const bal = debts
+              .filter((d) => (d.person || '').trim() === name)
+              .reduce((s, d) => s + getRemaining(d), 0);
+            return `
+              <div class="combo-option" data-pick-person="${escapeHtml(name)}">
+                <span>${escapeHtml(name)}</span>
+                <span style="font-size:0.78rem; color:var(--muted);">${formatKyat(bal)}</span>
+              </div>
+            `;
+          })
+          .join('');
+        personSuggestions.classList.add('open');
+      }
+
+      personInput.addEventListener('focus', renderPersonSuggestions);
+      personInput.addEventListener('input', renderPersonSuggestions);
+      personSuggestions.addEventListener('click', (e) => {
+        const opt = e.target.closest('[data-pick-person]');
+        if (!opt) return;
+        personInput.value = opt.getAttribute('data-pick-person');
+        personSuggestions.classList.remove('open');
+      });
+
+      function renderItemComboList() {
+        const q = itemComboInput.value.trim().toLowerCase();
+        const matches = q ? items.filter((it) => it.toLowerCase().includes(q)) : items;
+
+        if (items.length === 0) {
+          itemComboList.innerHTML = `<div class="combo-empty">ပစ္စည်းစာရင်း မရှိသေးပါ။ ဘေးမှ + ခလုတ်ဖြင့် အရင်ထည့်ပါ။</div>`;
+          itemComboList.classList.add('open');
+          return;
+        }
+
+        if (matches.length === 0) {
+          itemComboList.innerHTML = `<div class="combo-empty">ကိုက်ညီသော ပစ္စည်း မတွေ့ပါ။ သိမ်းထားသော စာရင်းမှသာ ရွေးပါ။</div>`;
+          itemComboList.classList.add('open');
+          return;
+        }
+
+        itemComboList.innerHTML = matches
+          .map((it) => `
+            <div class="combo-option" data-pick-item="${escapeHtml(it)}">
+              <span>${escapeHtml(it)}</span>
+              ${renderItemDebtBadgeHtml(it)}
+            </div>
+          `)
+          .join('');
+        itemComboList.classList.add('open');
+      }
+
+      itemComboInput.addEventListener('focus', renderItemComboList);
+      itemComboInput.addEventListener('input', renderItemComboList);
+      itemComboList.addEventListener('click', (e) => {
+        const opt = e.target.closest('[data-pick-item]');
+        if (!opt) return;
+        itemComboInput.value = opt.getAttribute('data-pick-item');
+        itemComboList.classList.remove('open');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#personInput') && !e.target.closest('#personSuggestions')) {
+          personSuggestions.classList.remove('open');
+        }
+        if (!e.target.closest('#itemComboInput') && !e.target.closest('#itemComboList')) {
+          itemComboList.classList.remove('open');
+        }
+      });
+
+      document.getElementById('debtForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('debtFormError');
+        const person = personInput.value.trim();
+        const item = itemComboInput.value.trim();
+        const amount = Number(document.getElementById('amountInput').value);
+        const date = document.getElementById('dateInput').value;
+        const note = document.getElementById('noteInput').value.trim();
+        const editId = document.getElementById('editingDebtId').value;
+
+        if (!person) {
+          errEl.textContent = 'လူ / ဆိုင် နာမည် ထည့်ပါ။';
+          return;
+        }
+
+        const matchedSavedItem = items.find((i) => i.toLowerCase() === item.toLowerCase());
+        if (!matchedSavedItem) {
+          errEl.textContent = 'ပစ္စည်းစာရင်းထဲတွင် သိမ်းထားသော ပစ္စည်းကိုသာ ရွေးချယ်ပါ။';
+          return;
+        }
+
+        if (!amount || amount <= 0) {
+          errEl.textContent = 'ငွေပမာဏ မှန်ကန်စွာ ထည့်ပါ။';
+          return;
+        }
+
+        if (!date) {
+          errEl.textContent = 'ရက်စွဲ ရွေးချယ်ပါ။';
+          return;
+        }
+
+        if (editId) {
+          const target = debts.find((d) => d.id === editId);
+          if (target) {
+            target.person = person;
+            target.item = matchedSavedItem;
+            target.amount = amount;
+            target.date = date;
+            target.note = note;
+            if ((Number(target.paid) || 0) > amount) {
+              target.paid = amount;
+            }
+          }
+        } else {
+          debts.push({
+            id: 'debt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            person,
+            item: matchedSavedItem,
+            amount,
+            paid: 0,
+            date,
+            note,
+            createdAt: Date.now()
+          });
+        }
+
+        saveDebts();
+        expandedPersons.add(person);
+        closeModal('debtModal');
+        renderAll();
+        showToast(editId ? `"${person}" ၏ မှတ်တမ်းကို ပြင်ဆင်ပြီးပါပြီ။` : `"${person}" အတွက် အကြွေးထည့်ပြီးပါပြီ။`);
+      });
+
+      function setFilterPill(filterName) {
+        activeFilter = filterName;
+        document.getElementById('pillUnpaid').classList.toggle('active', filterName === 'unpaid');
+        document.getElementById('pillPartial').classList.toggle('active', filterName === 'partial');
+        document.getElementById('pillAll').classList.toggle('active', filterName === 'all');
+        renderGroupedList();
+      }
+
+      document.getElementById('pillUnpaid').addEventListener('click', () => setFilterPill('unpaid'));
+      document.getElementById('pillPartial').addEventListener('click', () => setFilterPill('partial'));
+      document.getElementById('pillAll').addEventListener('click', () => setFilterPill('all'));
+
+      const searchInput = document.getElementById('searchInput');
+      const searchClearBtn = document.getElementById('searchClearBtn');
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        searchClearBtn.classList.toggle('visible', searchQuery.length > 0);
+        renderGroupedList();
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        searchClearBtn.classList.remove('visible');
+        renderGroupedList();
+        searchInput.focus();
+      });
+
+      document.getElementById('dateFrom').addEventListener('change', (e) => {
+        dateFrom = e.target.value;
+        renderGroupedList();
+      });
+
+      document.getElementById('dateTo').addEventListener('change', (e) => {
+        dateTo = e.target.value;
+        renderGroupedList();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        sortBy = e.target.value;
+        renderGroupedList();
+      });
+
+      function resetAllFilters() {
+        activeFilter = 'unpaid';
+        searchQuery = '';
+        dateFrom = '';
+        dateTo = '';
+        sortBy = 'amount_desc';
+        document.getElementById('pillUnpaid').classList.add('active');
+        document.getElementById('pillPartial').classList.remove('active');
+        document.getElementById('pillAll').classList.remove('active');
+        searchInput.value = '';
+        searchClearBtn.classList.remove('visible');
+        document.getElementById('dateFrom').value = '';
+        document.getElementById('dateTo').value = '';
+        document.getElementById('sortSelect').value = 'amount_desc';
+        renderGroupedList();
+      }
+
+      document.getElementById('clearFiltersBtn').addEventListener('click', resetAllFilters);
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const payload = {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          debts,
+          items
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        downloadBlob(blob, `debt_tracker_backup_${todayStr()}.json`);
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const headers = ['နာမည်', 'ပစ္စည်း', 'ရက်စွဲ', 'စုစုပေါင်း', 'ဆပ်ပြီး', 'ကျန်ငွေ', 'မှတ်ချက်'];
+        const rows = debts.map((d) => [
+          d.person || '',
+          d.item || '',
+          d.date || '',
+          Number(d.amount) || 0,
+          Number(d.paid) || 0,
+          getRemaining(d),
+          d.note || ''
+        ]);
+
+        const csvLines = [
+          headers.map(csvCell).join(','),
+          ...rows.map((r) => r.map(csvCell).join(','))
+        ];
+        const bom = '\uFEFF';
+        const blob = new Blob([bom + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        downloadBlob(blob, `debt_tracker_${todayStr()}.csv`);
+      });
+
+      function csvCell(val) {
+        const s = String(val ?? '');
+        if (s.includes('"') || s.includes(',') || s.includes('\n') || s.includes('\r')) {
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      const importJsonFile = document.getElementById('importJsonFile');
+      document.getElementById('importJsonTriggerBtn').addEventListener('click', () => {
+        importJsonFile.value = '';
+        importJsonFile.click();
+      });
+
+      importJsonFile.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const incomingDebts = Array.isArray(parsed) ? parsed : Array.isArray(parsed.debts) ? parsed.debts : null;
+          const incomingItems = !Array.isArray(parsed) && Array.isArray(parsed.items) ? parsed.items : [];
+
+          if (!incomingDebts) {
+            showToast('မှန်ကန်သော JSON backup ဖိုင် မဟုတ်ပါ။');
+            return;
+          }
+
+          pendingImportPayload = { incomingDebts, incomingItems };
+          document.getElementById('importPreviewSummary').textContent =
+            `ဖိုင်ထဲတွင် အကြွေးမှတ်တမ်း ${incomingDebts.length} ခု နှင့် ပစ္စည်း ${incomingItems.length} မျိုး ပါရှိသည်။`;
+          document.getElementById('importModeError').textContent = '';
+          const mergeRadio = document.querySelector('input[name="importMode"][value="merge"]');
+          if (mergeRadio) mergeRadio.checked = true;
+          openModal('importModeModal');
+        } catch {
+          showToast('JSON ဖိုင် ဖတ်၍ မရပါ။');
+        }
+      });
+
+      document.getElementById('confirmImportBtn').addEventListener('click', () => {
+        if (!pendingImportPayload) return;
+        const modeEl = document.querySelector('input[name="importMode"]:checked');
+        const mode = modeEl ? modeEl.value : 'merge';
+
+        const snapshot = {
+          debts: JSON.parse(JSON.stringify(debts)),
+          items: [...items]
+        };
+
+        const { incomingDebts, incomingItems } = pendingImportPayload;
+        pendingImportPayload = null;
+
+        if (mode === 'replace') {
+          debts = [];
+          items = [];
+        }
+
+        const existingIds = new Set(debts.map((d) => d.id));
+        for (const d of incomingDebts) {
+          if (!d || !d.person) continue;
+          const cleanEntry = {
+            id: existingIds.has(d.id) || !d.id ? 'debt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7) : d.id,
+            person: String(d.person).trim(),
+            item: String(d.item || '').trim(),
+            amount: Number(d.amount) || 0,
+            paid: Number(d.paid) || 0,
+            date: String(d.date || todayStr()),
+            note: String(d.note || ''),
+            createdAt: Number(d.createdAt) || Date.now()
+          };
+          if (getRemaining(cleanEntry) > 0) {
+            debts.push(cleanEntry);
+            existingIds.add(cleanEntry.id);
+          }
+        }
+
+        const existingItemSet = new Set(items.map((i) => i.toLowerCase()));
+        for (const it of incomingItems) {
+          const cleanItem = String(it || '').trim();
+          if (cleanItem && !existingItemSet.has(cleanItem.toLowerCase())) {
+            items.push(cleanItem);
+            existingItemSet.add(cleanItem.toLowerCase());
+          }
+        }
+
+        saveDebts();
+        saveItems();
+        closeModal('importModeModal');
+        renderAll();
+        showToast(
+          mode === 'replace'
+            ? 'JSON ဒေတာများဖြင့် အစားထိုးပြီးပါပြီ။'
+            : 'JSON ဒေတာများ ထည့်သွင်းပြီးပါပြီ။',
+          snapshot
+        );
+      });
+
+      function renderAll() {
+        renderSummary();
+        renderGroupedList();
+        if (document.getElementById('catalogModal').classList.contains('open')) {
+          renderCatalogList();
+        }
+      }
+
+      initTheme();
+      cleanupPaidEntries();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
