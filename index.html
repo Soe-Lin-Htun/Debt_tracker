@@ -630,6 +630,24 @@
       border-color: var(--border);
     }
 
+        .catalog-prefix-badge {
+      min-width: 34px;
+      height: 30px;
+      padding: 0 7px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+
     .catalog-name-wrap {
       display: flex;
       align-items: center;
@@ -840,6 +858,77 @@
     .entry-actions .icon-btn {
       width: 28px;
       height: 28px;
+    }
+
+        /* Pagination Controls */
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+      flex-wrap: wrap;
+    }
+
+    .pagination-bar.compact {
+      margin-top: 8px;
+      padding: 6px 8px;
+      background: var(--surface-hover);
+    }
+
+    .pagination-info {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pagination-btns {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .page-btn {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .page-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
     }
 
     /* Empty State */
@@ -1067,6 +1156,106 @@
     .catalog-add-form {
       display: flex;
       gap: 8px;
+    }
+
+        .catalog-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 6px 8px;
+      border-radius: var(--radius-md);
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+    }
+
+    .prefix-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .prefix-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .prefix-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .prefix-pill-count {
+      font-size: 0.7rem;
+      opacity: 0.85;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .catalog-group-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .catalog-group-header {
+      width: 100%;
+      border: none;
+      background: var(--surface-hover);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      text-align: left;
+      transition: background 0.14s ease;
+    }
+
+    .catalog-group-header:hover {
+      background: var(--surface-subtle);
+    }
+
+    .catalog-group-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .catalog-group-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .catalog-group-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .catalog-group-body {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
     }
 
     .catalog-list {
@@ -1371,6 +1560,7 @@
 
     <!-- Grouped List -->
     <main id="groupedListContainer" class="group-list"></main>
+    <div id="personPagination"></div>
 
     <!-- Bottom Import / Export -->
     <footer class="io-section">
@@ -1442,7 +1632,9 @@
           </button>
         </form>
         <div class="error-text" id="catalogError"></div>
+        <div class="catalog-filter-bar" id="catalogPrefixFilterBar" style="display:none;"></div>
         <div class="catalog-list" id="catalogList"></div>
+        <div id="catalogPagination"></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-sm" data-close-modal="catalogModal">ပိတ်ရန်</button>
@@ -1609,13 +1801,20 @@
       let debts = loadJson(DEBTS_KEY, []);
       let items = loadJson(ITEMS_KEY, ['ဆန်', 'ဆီ', 'ကြက်ဥ', 'အသား']);
 
+      const ITEMS_PER_PAGE = 8;
+      const PERSONS_PER_PAGE = 8;
+
       let activeFilter = 'unpaid';
       let searchQuery = '';
       let dateFrom = '';
       let dateTo = '';
       let sortBy = 'amount_desc';
+      let currentItemPage = 1;
+      let currentPersonPage = 1;
       let expandedPersons = new Set();
       let editingCatalogIndex = null;
+      let activeCatalogPrefix = 'ALL';
+      let expandedCatalogPrefixes = new Set();
       let lastUndoSnapshot = null;
       let toastTimer = null;
       let pendingImportPayload = null;
@@ -1852,10 +2051,48 @@
         document.getElementById('summaryItemCount').textContent = items.length;
       }
 
+
+      function buildPaginationHtml(currentPage, totalPages, totalItems, pageSize, prefix, compact = false) {
+        if (totalPages <= 1) return '';
+        const startIdx = (currentPage - 1) * pageSize + 1;
+        const endIdx = Math.min(totalItems, currentPage * pageSize);
+
+        const pages = [];
+        const windowRadius = 1;
+        for (let p = 1; p <= totalPages; p++) {
+          if (p === 1 || p === totalPages || (p >= currentPage - windowRadius && p <= currentPage + windowRadius)) {
+            pages.push(p);
+          } else if (pages[pages.length - 1] !== '...') {
+            pages.push('...');
+          }
+        }
+
+        const pageButtonsHtml = pages
+          .map((p) => {
+            if (p === '...') {
+              return `<span style="padding:0 4px; color:var(--muted); font-size:0.78rem;">…</span>`;
+            }
+            return `<button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" data-${prefix}-page="${p}">${p}</button>`;
+          })
+          .join('');
+
+        return `
+          <div class="pagination-bar ${compact ? 'compact' : ''}">
+            <span class="pagination-info">${startIdx}–${endIdx} / စုစုပေါင်း ${totalItems} (စာမျက်နှာ ${currentPage}/${totalPages})</span>
+            <div class="pagination-btns">
+              <button type="button" class="page-btn" data-${prefix}-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''} title="ရှေ့စာမျက်နှာ">‹</button>
+              ${pageButtonsHtml}
+              <button type="button" class="page-btn" data-${prefix}-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''} title="နောက်စာမျက်နှာ">›</button>
+            </div>
+          </div>
+        `;
+      }
+
       function renderGroupedList() {
         const container = document.getElementById('groupedListContainer');
         const filtered = getFilteredEntries();
         const groups = groupEntriesByPerson(filtered);
+        const personPagEl = document.getElementById('personPagination');
 
         const metaText = document.getElementById('filteredSummaryText');
         const expandActions = document.getElementById('expandCollapseActions');
@@ -1865,6 +2102,8 @@
         expandActions.style.display = groups.length > 0 ? 'flex' : 'none';
 
         if (groups.length === 0) {
+          currentPersonPage = 1;
+          personPagEl.innerHTML = '';
           const hasActiveFilter = Boolean(searchQuery.trim() || dateFrom || dateTo || activeFilter !== 'unpaid');
           container.innerHTML = `
             <div class="empty-state">
@@ -1898,7 +2137,22 @@
           return;
         }
 
-        container.innerHTML = groups
+        const totalPersonPages = Math.max(1, Math.ceil(groups.length / PERSONS_PER_PAGE));
+        if (currentPersonPage > totalPersonPages) currentPersonPage = totalPersonPages;
+        if (currentPersonPage < 1) currentPersonPage = 1;
+        const pStart = (currentPersonPage - 1) * PERSONS_PER_PAGE;
+        const pagedGroups = groups.slice(pStart, pStart + PERSONS_PER_PAGE);
+
+        personPagEl.innerHTML = buildPaginationHtml(
+          currentPersonPage,
+          totalPersonPages,
+          groups.length,
+          PERSONS_PER_PAGE,
+          'person',
+          false
+        );
+
+        container.innerHTML = pagedGroups
           .map((grp) => {
             const isOpen = expandedPersons.has(grp.person) || searchQuery.trim().length > 0;
             const settled = grp.totalRemaining <= 0;
@@ -2027,6 +2281,17 @@
           })
           .join('');
       }
+
+
+      document.getElementById('personPagination').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-person-page]');
+        if (!btn || btn.disabled) return;
+        const nextPage = Number(btn.getAttribute('data-person-page'));
+        if (!nextPage || nextPage === currentPersonPage) return;
+        currentPersonPage = nextPage;
+        renderGroupedList();
+        document.getElementById('listMetaBar').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
 
       document.getElementById('expandAllBtn').addEventListener('click', () => {
         const groups = groupEntriesByPerson(getFilteredEntries());
@@ -2235,52 +2500,217 @@
         }
       });
 
+
+      const PREFIX_PALETTES = [
+        { bg: 'rgba(37, 99, 235, 0.12)', fg: '#2563eb', border: 'rgba(37, 99, 235, 0.28)' },
+        { bg: 'rgba(5, 150, 105, 0.12)', fg: '#059669', border: 'rgba(5, 150, 105, 0.28)' },
+        { bg: 'rgba(217, 119, 6, 0.13)', fg: '#d97706', border: 'rgba(217, 119, 6, 0.30)' },
+        { bg: 'rgba(124, 58, 237, 0.12)', fg: '#7c3aed', border: 'rgba(124, 58, 237, 0.28)' },
+        { bg: 'rgba(225, 29, 72, 0.12)', fg: '#e11d48', border: 'rgba(225, 29, 72, 0.28)' },
+        { bg: 'rgba(8, 145, 178, 0.12)', fg: '#0891b2', border: 'rgba(8, 145, 178, 0.28)' }
+      ];
+
+      function getTwoCharPrefix(name) {
+        const clean = String(name || '').trim().replace(/\s+/g, '');
+        if (!clean) return '??';
+        const chars = Array.from(clean);
+        return chars.slice(0, 2).join('').toUpperCase();
+      }
+
+      function getPrefixPalette(prefix) {
+        let hash = 0;
+        for (const ch of String(prefix || '')) {
+          hash = (hash * 31 + ch.codePointAt(0)) >>> 0;
+        }
+        return PREFIX_PALETTES[hash % PREFIX_PALETTES.length];
+      }
+
+      function renderCatalogPrefixBadgeHtml(itemName) {
+        const prefix = getTwoCharPrefix(itemName);
+        const pal = getPrefixPalette(prefix);
+        return `<span class="catalog-prefix-badge" style="background:${pal.bg}; color:${pal.fg}; border-color:${pal.border};" title="အစ နှစ်လုံး: ${escapeHtml(prefix)}">${escapeHtml(prefix)}</span>`;
+      }
+
+      function renderCatalogRowHtml(itemName, idx) {
+        if (editingCatalogIndex === idx) {
+          return `
+            <div class="catalog-row">
+              <input type="text" class="input" id="editCatalogInput_${idx}" value="${escapeHtml(itemName)}" style="padding:6px 9px; font-size:0.86rem;" />
+              <div class="catalog-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-cat-save="${idx}">သိမ်း</button>
+                <button type="button" class="btn btn-sm" data-cat-cancel>မလုပ်</button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="catalog-row">
+            <div class="catalog-name-wrap">
+              ${renderCatalogPrefixBadgeHtml(itemName)}
+              <span class="catalog-name">${escapeHtml(itemName)}</span>
+              ${renderItemDebtBadgeHtml(itemName)}
+            </div>
+            <div class="catalog-actions">
+              <button type="button" class="icon-btn" title="ပြင်ရန်" data-cat-edit="${idx}" style="width:30px;height:30px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                </svg>
+              </button>
+              <button type="button" class="icon-btn danger" title="ဖျက်ရန်" data-cat-del="${idx}" style="width:30px;height:30px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 6h18"/>
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function groupCatalogByPrefix(entries) {
+        const map = new Map();
+        for (const entry of entries) {
+          const prefix = getTwoCharPrefix(entry.itemName);
+          if (!map.has(prefix)) {
+            map.set(prefix, { prefix, items: [] });
+          }
+          map.get(prefix).items.push(entry);
+        }
+        return Array.from(map.values());
+      }
+
       function renderCatalogList() {
         const listEl = document.getElementById('catalogList');
+        const pagEl = document.getElementById('catalogPagination');
+        const filterBar = document.getElementById('catalogPrefixFilterBar');
+
         if (items.length === 0) {
+          currentItemPage = 1;
+          activeCatalogPrefix = 'ALL';
+          if (filterBar) {
+            filterBar.style.display = 'none';
+            filterBar.innerHTML = '';
+          }
           listEl.innerHTML = `<div class="combo-empty">ပစ္စည်းစာရင်း မရှိသေးပါ။ အပေါ်တွင် ပစ္စည်းအသစ် ထည့်ပါ။</div>`;
+          if (pagEl) pagEl.innerHTML = '';
           return;
         }
 
-        listEl.innerHTML = items
-          .map((itemName, idx) => {
-            if (editingCatalogIndex === idx) {
-              return `
-                <div class="catalog-row">
-                  <input type="text" class="input" id="editCatalogInput_${idx}" value="${escapeHtml(itemName)}" style="padding:6px 9px; font-size:0.86rem;" />
-                  <div class="catalog-actions">
-                    <button type="button" class="btn btn-sm btn-primary" data-cat-save="${idx}">သိမ်း</button>
-                    <button type="button" class="btn btn-sm" data-cat-cancel>မလုပ်</button>
-                  </div>
-                </div>
-              `;
-            }
+        const indexedAll = items.map((itemName, idx) => ({ itemName, idx }));
+        const allGroups = groupCatalogByPrefix(indexedAll);
+
+        if (activeCatalogPrefix !== 'ALL' && !allGroups.some((g) => g.prefix === activeCatalogPrefix)) {
+          activeCatalogPrefix = 'ALL';
+        }
+
+        if (filterBar) {
+          if (allGroups.length > 1) {
+            filterBar.style.display = 'flex';
+            const allPill = `<button type="button" class="prefix-pill ${activeCatalogPrefix === 'ALL' ? 'active' : ''}" data-prefix-filter="ALL">အားလုံး <span class="prefix-pill-count">${items.length}</span></button>`;
+            const groupPills = allGroups
+              .map((g) => {
+                const isAct = activeCatalogPrefix === g.prefix;
+                return `<button type="button" class="prefix-pill ${isAct ? 'active' : ''}" data-prefix-filter="${escapeHtml(g.prefix)}">${escapeHtml(g.prefix)} <span class="prefix-pill-count">${g.items.length}</span></button>`;
+              })
+              .join('');
+            filterBar.innerHTML = allPill + groupPills;
+          } else {
+            filterBar.style.display = 'none';
+            filterBar.innerHTML = '';
+          }
+        }
+
+        const filteredPool = activeCatalogPrefix === 'ALL'
+          ? indexedAll
+          : indexedAll.filter((x) => getTwoCharPrefix(x.itemName) === activeCatalogPrefix);
+
+        if (editingCatalogIndex !== null && editingCatalogIndex >= 0) {
+          const posInFiltered = filteredPool.findIndex((x) => x.idx === editingCatalogIndex);
+          if (posInFiltered >= 0) {
+            currentItemPage = Math.floor(posInFiltered / ITEMS_PER_PAGE) + 1;
+          }
+        }
+
+        const totalItemPages = Math.max(1, Math.ceil(filteredPool.length / ITEMS_PER_PAGE));
+        if (currentItemPage > totalItemPages) currentItemPage = totalItemPages;
+        if (currentItemPage < 1) currentItemPage = 1;
+
+        const startIdx = (currentItemPage - 1) * ITEMS_PER_PAGE;
+        const pagedItems = filteredPool.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+        if (pagEl) {
+          pagEl.innerHTML = buildPaginationHtml(
+            currentItemPage,
+            totalItemPages,
+            filteredPool.length,
+            ITEMS_PER_PAGE,
+            'item',
+            true
+          );
+        }
+
+        const pagedGroups = groupCatalogByPrefix(pagedItems);
+        const hasMultiPrefixInPage = pagedGroups.length > 1 || pagedGroups.some((g) => g.items.length > 1);
+
+        if (!hasMultiPrefixInPage && activeCatalogPrefix !== 'ALL') {
+          listEl.innerHTML = pagedItems.map(({ itemName, idx }) => renderCatalogRowHtml(itemName, idx)).join('');
+          return;
+        }
+
+        listEl.innerHTML = pagedGroups
+          .map((grp) => {
+            const isExpanded =
+              activeCatalogPrefix === grp.prefix ||
+              expandedCatalogPrefixes.has(grp.prefix) ||
+              grp.items.some((x) => x.idx === editingCatalogIndex);
 
             return `
-              <div class="catalog-row">
-                <div class="catalog-name-wrap">
-                  <span class="catalog-name">${escapeHtml(itemName)}</span>
-                  ${renderItemDebtBadgeHtml(itemName)}
-                </div>
-                <div class="catalog-actions">
-                  <button type="button" class="icon-btn" title="ပြင်ရန်" data-cat-edit="${idx}" style="width:30px;height:30px;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
-                    </svg>
-                  </button>
-                  <button type="button" class="icon-btn danger" title="ဖျက်ရန်" data-cat-del="${idx}" style="width:30px;height:30px;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M3 6h18"/>
-                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
-                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
-                    </svg>
-                  </button>
-                </div>
+              <div class="catalog-group-card">
+                <button type="button" class="catalog-group-header" data-toggle-cat-prefix="${escapeHtml(grp.prefix)}">
+                  <div class="catalog-group-left">
+                    ${renderCatalogPrefixBadgeHtml(grp.prefix)}
+                    <span class="catalog-group-title">${escapeHtml(grp.prefix)} အုပ်စု</span>
+                    <span class="catalog-group-sub">(${grp.items.length} မျိုး)</span>
+                  </div>
+                  <span style="font-size:0.78rem; font-weight:700; color:var(--primary);">${isExpanded ? 'ပိတ်ရန် ▲' : 'ကြည့်ရန် ▼'}</span>
+                </button>
+                ${
+                  isExpanded
+                    ? `<div class="catalog-group-body">${grp.items.map(({ itemName, idx }) => renderCatalogRowHtml(itemName, idx)).join('')}</div>`
+                    : ''
+                }
               </div>
             `;
           })
           .join('');
       }
+
+
+
+      document.getElementById('catalogPrefixFilterBar').addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-prefix-filter]');
+        if (!pill) return;
+        const picked = pill.getAttribute('data-prefix-filter');
+        activeCatalogPrefix = picked;
+        currentItemPage = 1;
+        editingCatalogIndex = null;
+        if (picked !== 'ALL') {
+          expandedCatalogPrefixes.add(picked);
+        }
+        renderCatalogList();
+      });
+
+      document.getElementById('catalogPagination').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-item-page]');
+        if (!btn || btn.disabled) return;
+        const nextPage = Number(btn.getAttribute('data-item-page'));
+        if (!nextPage || nextPage === currentItemPage) return;
+        editingCatalogIndex = null;
+        currentItemPage = nextPage;
+        renderCatalogList();
+      });
 
       document.getElementById('openCatalogBtn').addEventListener('click', () => {
         editingCatalogIndex = null;
@@ -2314,6 +2744,12 @@
         }
 
         items.push(name);
+        const addedPrefix = getTwoCharPrefix(name);
+        expandedCatalogPrefixes.add(addedPrefix);
+        if (activeCatalogPrefix !== 'ALL' && activeCatalogPrefix !== addedPrefix) {
+          activeCatalogPrefix = 'ALL';
+        }
+        currentItemPage = 1;
         saveItems();
         input.value = '';
         errEl.textContent = '';
@@ -2324,6 +2760,18 @@
       });
 
       document.getElementById('catalogList').addEventListener('click', (e) => {
+        const toggleGrp = e.target.closest('[data-toggle-cat-prefix]');
+        if (toggleGrp) {
+          const pfx = toggleGrp.getAttribute('data-toggle-cat-prefix');
+          if (expandedCatalogPrefixes.has(pfx)) {
+            expandedCatalogPrefixes.delete(pfx);
+          } else {
+            expandedCatalogPrefixes.add(pfx);
+          }
+          renderCatalogList();
+          return;
+        }
+
         const editBtn = e.target.closest('[data-cat-edit]');
         if (editBtn) {
           editingCatalogIndex = Number(editBtn.getAttribute('data-cat-edit'));
@@ -2587,6 +3035,7 @@
 
       function setFilterPill(filterName) {
         activeFilter = filterName;
+        currentPersonPage = 1;
         document.getElementById('pillUnpaid').classList.toggle('active', filterName === 'unpaid');
         document.getElementById('pillPartial').classList.toggle('active', filterName === 'partial');
         document.getElementById('pillAll').classList.toggle('active', filterName === 'all');
@@ -2602,6 +3051,7 @@
 
       searchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value;
+        currentPersonPage = 1;
         searchClearBtn.classList.toggle('visible', searchQuery.length > 0);
         renderGroupedList();
       });
@@ -2616,21 +3066,25 @@
 
       document.getElementById('dateFrom').addEventListener('change', (e) => {
         dateFrom = e.target.value;
+        currentPersonPage = 1;
         renderGroupedList();
       });
 
       document.getElementById('dateTo').addEventListener('change', (e) => {
         dateTo = e.target.value;
+        currentPersonPage = 1;
         renderGroupedList();
       });
 
       document.getElementById('sortSelect').addEventListener('change', (e) => {
         sortBy = e.target.value;
+        currentPersonPage = 1;
         renderGroupedList();
       });
 
       function resetAllFilters() {
         activeFilter = 'unpaid';
+        currentPersonPage = 1;
         searchQuery = '';
         dateFrom = '';
         dateTo = '';
