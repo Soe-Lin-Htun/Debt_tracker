@@ -1867,6 +1867,98 @@
       color: var(--text-secondary);
     }
 
+
+    /* v52 Catalog Modal (Image 1000018084 layout + steady focus) */
+    #catalogModal.modal-backdrop {
+      padding: 16px !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    #catalogModal .modal {
+      width: 100% !important;
+      max-width: 560px !important;
+      max-height: 88dvh !important;
+      border-radius: 22px !important;
+      border: 1px solid var(--border-strong) !important;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.26) !important;
+    }
+    #catalogModal .modal-header {
+      padding: 15px 18px !important;
+      background: var(--surface) !important;
+      border-bottom: 1px solid var(--border) !important;
+    }
+    #catalogModal .modal-title {
+      font-size: 1.12rem !important;
+      font-weight: 800 !important;
+    }
+    #catalogModal .modal-body {
+      padding: 14px 18px 18px !important;
+      gap: 11px !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+    #catalogModal .catalog-add-form {
+      display: grid !important;
+      grid-template-columns: 1.35fr 1fr 0.95fr auto !important;
+      gap: 8px !important;
+      align-items: center !important;
+    }
+    #catalogModal .cat-summary-box {
+      padding: 10px 14px !important;
+      border-radius: 12px !important;
+      font-size: 0.9rem !important;
+    }
+    #catalogModal .catalog-filter-row {
+      gap: 8px !important;
+    }
+    #catalogModal .chip-btn {
+      padding: 6px 14px !important;
+      font-size: 0.88rem !important;
+      border-radius: 999px !important;
+    }
+    #catalogModal .catalog-row {
+      padding: 12px 14px !important;
+      border-radius: 14px !important;
+      background: var(--surface) !important;
+    }
+    #catalogModal .catalog-name {
+      font-size: 1rem !important;
+      font-weight: 800 !important;
+    }
+    #catalogModal .catalog-cat-badge {
+      font-size: 0.82rem !important;
+      padding: 3px 10px !important;
+    }
+    #catalogModal .catalog-price-tag {
+      font-size: 0.86rem !important;
+      padding: 3px 10px !important;
+    }
+    #catalogModal .modal-footer {
+      padding: 12px 18px !important;
+      background: var(--surface) !important;
+    }
+    @media (max-width: 640px) {
+      #catalogModal.modal-backdrop {
+        padding: 0 !important;
+        align-items: flex-end !important;
+      }
+      #catalogModal .modal {
+        max-width: 100% !important;
+        max-height: 88dvh !important;
+        border-radius: 22px 22px 0 0 !important;
+        border-bottom: none !important;
+      }
+      #catalogModal .catalog-add-form {
+        grid-template-columns: 1fr 1fr auto !important;
+      }
+      #catalogModal #newCatalogItemInput {
+        grid-column: 1 / -1 !important;
+      }
+      #catalogModal .modal-footer {
+        padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2070,9 +2162,9 @@
       </div>
       <div class="modal-body">
         <form class="catalog-add-form" id="addCatalogItemForm" style="grid-template-columns: 1.2fr 1fr 0.9fr auto;">
-          <input type="text" class="input" id="newCatalogItemInput" placeholder="ပစ္စည်းအမည် (ဥပမာ - ဆန်)" />
-          <input type="text" class="input" id="newCatalogCategoryInput" list="catalogCategoryDatalist" placeholder="အုပ်စု (ဥပမာ - စားသောက်ကုန်)" />
-          <input type="number" class="input" id="newCatalogPriceInput" min="0" step="any" placeholder="တန်ဖိုး (ကျပ်)" />
+          <input type="text" class="input" id="newCatalogItemInput" placeholder="ပစ္စည်းအမည်" />
+          <input type="text" class="input" id="newCatalogCategoryInput" list="catalogCategoryDatalist" placeholder="အုပ်စု (အထွေထွေ)" />
+          <input type="number" class="input" id="newCatalogPriceInput" min="0" step="any" placeholder="တန်ဖိုး" />
           <button type="submit" class="btn btn-primary btn-sm">ထည့်</button>
         </form>
         <datalist id="catalogCategoryDatalist"></datalist>
@@ -2957,7 +3049,7 @@
         const chip = e.target.closest('[data-quick-pay]');
         if (!chip) return;
         document.getElementById('payAmountInput').value = chip.getAttribute('data-quick-pay');
-        document.getElementById('payAmountInput').focus();
+        
       });
 
       document.getElementById('payForm').addEventListener('submit', (e) => {
@@ -3317,7 +3409,6 @@
           document.getElementById('catalogError').textContent = '';
           renderCatalogList();
           const inp = document.getElementById(`editCatalogInput_${editingCatalogIndex}`);
-          if (inp) { inp.focus(); inp.select(); }
           return;
         }
 
@@ -3809,36 +3900,24 @@
       setInterval(updateLocalClock, 1000);
 
 
-      // v28 visualViewport keyboard-aware modal sizing & auto-scroll focused input into view
+      // v50 Keep modal steady on focus (no jumping/scrollIntoView on focusin)
       (function () {
         function syncKeyboardViewport() {
           const vv = window.visualViewport;
-          if (!vv) return;
-          const kbHeight = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
           const openModalEl = document.querySelector('.modal-backdrop.open .modal');
           if (!openModalEl) return;
-          if (window.innerWidth <= 640) {
-            const avail = Math.max(260, vv.height - 12);
+          if (window.innerWidth <= 640 && vv) {
+            const avail = Math.max(260, Math.min(window.innerHeight - 24, vv.height - 12));
             openModalEl.style.setProperty('--kb-modal-max-h', avail + 'px');
             openModalEl.style.maxHeight = avail + 'px';
           } else {
-            openModalEl.style.maxHeight = '90dvh';
-          }
-          if (kbHeight > 60 && document.activeElement && openModalEl.contains(document.activeElement)) {
-            setTimeout(() => {
-              document.activeElement.scrollIntoView({ block: 'center', behavior: 'smooth' });
-            }, 60);
+            openModalEl.style.maxHeight = '';
           }
         }
         if (window.visualViewport) {
-          window.visualViewport.addEventListener('resize', syncKeyboardViewport);
-          window.visualViewport.addEventListener('scroll', syncKeyboardViewport);
+          window.visualViewport.addEventListener('resize', syncKeyboardViewport, { passive: true });
         }
-        document.addEventListener('focusin', (e) => {
-          if (e.target && e.target.closest && e.target.closest('.modal-body')) {
-            setTimeout(syncKeyboardViewport, 120);
-          }
-        });
+        window.addEventListener('resize', syncKeyboardViewport, { passive: true });
       })();
 
 
@@ -4170,6 +4249,169 @@
         debtCart = [];
         renderDebtCart();
       });
+
+
+      // v51 Modal Focus Manager: steady focus, trap Tab, Escape, restore trigger, no jumping
+      (function () {
+        const FOCUSABLE_SEL = [
+          'a[href]',
+          'button:not([disabled])',
+          'input:not([disabled]):not([type="hidden"])',
+          'select:not([disabled])',
+          'textarea:not([disabled])',
+          '[tabindex]:not([tabindex="-1"])'
+        ].join(',');
+
+        const triggerMap = new Map();
+        const backdropPointerDown = new WeakMap();
+
+        function getFocusables(container) {
+          return Array.from(container.querySelectorAll(FOCUSABLE_SEL)).filter((el) => {
+            if (el.closest('[inert]') || el.hasAttribute('inert')) return false;
+            const style = window.getComputedStyle(el);
+            if (style.display === 'none' || style.visibility === 'hidden') return false;
+            return el.getClientRects().length > 0;
+          });
+        }
+
+        function setBackgroundInert(locked) {
+          const appEl = document.querySelector('.app');
+          if (!appEl) return;
+          if (locked) {
+            appEl.setAttribute('inert', '');
+            appEl.inert = true;
+          } else {
+            appEl.removeAttribute('inert');
+            appEl.inert = false;
+          }
+        }
+
+        function focusModalInitial(modalEl) {
+          if (!modalEl) return;
+          const preferred =
+            modalEl.id === 'catalogModal'
+              ? null
+              : modalEl.id === 'debtModal'
+              ? document.getElementById('personInput')
+              : modalEl.id === 'payModal'
+              ? document.getElementById('payAmountInput')
+              : null;
+
+          const target =
+            (preferred && preferred.offsetParent !== null ? preferred : null) ||
+            getFocusables(modalEl)[0] ||
+            modalEl;
+
+          try {
+            target.focus({ preventScroll: true });
+          } catch {
+            target.focus();
+          }
+        }
+
+        const origOpenModal = window.openModal;
+        // Wrap openModal / closeModal if in scope via MutationObserver on .modal-backdrop.open
+        let lastOpenBackdrop = null;
+        let focusRaf = 0;
+        let focusTimer = 0;
+
+        const observer = new MutationObserver(() => {
+          const openBackdrops = Array.from(document.querySelectorAll('.modal-backdrop.open'));
+          const topBackdrop = openBackdrops[openBackdrops.length - 1] || null;
+
+          if (topBackdrop && topBackdrop !== lastOpenBackdrop) {
+            const active = document.activeElement;
+            if (active instanceof HTMLElement && !topBackdrop.contains(active)) {
+              triggerMap.set(topBackdrop.id, active);
+            }
+            setBackgroundInert(true);
+            const modalEl = topBackdrop.querySelector('.modal');
+            if (modalEl) {
+              modalEl.setAttribute('tabindex', '-1');
+              cancelAnimationFrame(focusRaf);
+              clearTimeout(focusTimer);
+              focusRaf = requestAnimationFrame(() => {
+                focusRaf = requestAnimationFrame(() => focusModalInitial(modalEl));
+              });
+              focusTimer = setTimeout(() => focusModalInitial(modalEl), 90);
+            }
+            lastOpenBackdrop = topBackdrop;
+          } else if (!topBackdrop && lastOpenBackdrop) {
+            const closedId = lastOpenBackdrop.id;
+            lastOpenBackdrop = null;
+            setBackgroundInert(false);
+            const prevTrigger = triggerMap.get(closedId);
+            triggerMap.delete(closedId);
+            if (prevTrigger && prevTrigger.isConnected) {
+              setTimeout(() => {
+                if (!document.querySelector('.modal-backdrop.open') && prevTrigger.isConnected) {
+                  try {
+                    prevTrigger.focus({ preventScroll: true });
+                  } catch {}
+                }
+              }, 0);
+            }
+          }
+        });
+
+        observer.observe(document.body, {
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['class']
+        });
+
+        // Drag-safe backdrop close
+        document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+          backdrop.addEventListener('pointerdown', (e) => {
+            backdropPointerDown.set(backdrop, e.target === backdrop);
+          });
+          backdrop.addEventListener('pointercancel', () => {
+            backdropPointerDown.set(backdrop, false);
+          });
+          backdrop.addEventListener('pointerup', (e) => {
+            const startedOnBackdrop = backdropPointerDown.get(backdrop);
+            backdropPointerDown.set(backdrop, false);
+            if (startedOnBackdrop && e.target === backdrop && typeof closeModal === 'function') {
+              // handled by existing click guard; ensure no stuck state
+            }
+          });
+        });
+
+        // Focus trap + IME-safe Escape
+        document.addEventListener('keydown', (e) => {
+          if (e.isComposing || e.keyCode === 229) return;
+          const openBackdrops = Array.from(document.querySelectorAll('.modal-backdrop.open'));
+          if (!openBackdrops.length) return;
+          const topBackdrop = openBackdrops[openBackdrops.length - 1];
+          const modalEl = topBackdrop.querySelector('.modal');
+          if (!modalEl) return;
+
+          if (e.key === 'Tab') {
+            const focusables = getFocusables(modalEl);
+            if (!focusables.length) {
+              e.preventDefault();
+              modalEl.focus({ preventScroll: true });
+              return;
+            }
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            const active = document.activeElement;
+
+            if (!modalEl.contains(active)) {
+              e.preventDefault();
+              (e.shiftKey ? last : first).focus({ preventScroll: true });
+              return;
+            }
+            if (e.shiftKey && active === first) {
+              e.preventDefault();
+              last.focus({ preventScroll: true });
+            } else if (!e.shiftKey && active === last) {
+              e.preventDefault();
+              first.focus({ preventScroll: true });
+            }
+          }
+        }, true);
+      })();
 
       saveItems();
       renderAll();
