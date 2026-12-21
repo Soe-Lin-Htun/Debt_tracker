@@ -1772,6 +1772,101 @@
     .aging-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 0.88rem; }
     .aging-people { font-size: 0.78rem; color: var(--text-secondary); }
 
+
+    /* v45 Pagination for Debt Groups & Item Catalog */
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+    .pagination-info {
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .pagination-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .page-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .page-size-select {
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0 6px;
+    }
+
+
+    .catalog-cat-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .catalog-filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .cat-summary-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
   </style>
 </head>
 <body>
@@ -1945,6 +2040,7 @@
       </div>
     </div>
     <main id="groupedListContainer" class="group-list"></main>
+    <div id="debtPaginationBar"></div>
 
     <!-- Bottom Import / Export -->
     <footer class="io-section">
@@ -1973,13 +2069,18 @@
         <button type="button" class="icon-btn" data-close-modal="catalogModal" aria-label="ပိတ်ရန်">✕</button>
       </div>
       <div class="modal-body">
-        <form class="catalog-add-form" id="addCatalogItemForm">
+        <form class="catalog-add-form" id="addCatalogItemForm" style="grid-template-columns: 1.2fr 1fr 0.9fr auto;">
           <input type="text" class="input" id="newCatalogItemInput" placeholder="ပစ္စည်းအမည် (ဥပမာ - ဆန်)" />
+          <input type="text" class="input" id="newCatalogCategoryInput" list="catalogCategoryDatalist" placeholder="အုပ်စု (ဥပမာ - စားသောက်ကုန်)" />
           <input type="number" class="input" id="newCatalogPriceInput" min="0" step="any" placeholder="တန်ဖိုး (ကျပ်)" />
           <button type="submit" class="btn btn-primary btn-sm">ထည့်</button>
         </form>
+        <datalist id="catalogCategoryDatalist"></datalist>
+        <div class="cat-summary-box" id="catalogCategorySummary"></div>
+        <div class="catalog-filter-row" id="catalogCategoryFilterRow"></div>
         <div class="error-text" id="catalogError"></div>
         <div class="catalog-list" id="catalogList"></div>
+        <div id="catalogPaginationBar"></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-sm" data-close-modal="catalogModal">ပိတ်ရန်</button>
@@ -2208,6 +2309,10 @@
       let dateTo = '';
       let sortBy = 'amount_desc';
       let expandedPersons = new Set();
+      let debtPage = 1;
+      let debtPageSize = 10;
+      let catalogPage = 1;
+      let catalogPageSize = 12;
       let editingCatalogIndex = null;
       let quickAddReturnToDebt = false;
       let lastUndoSnapshot = null;
@@ -2231,6 +2336,7 @@
         try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch {}
       });
 
+      let activeCatalogCategory = 'ALL';
       function normalizeItems(rawList) {
         if (!Array.isArray(rawList)) return [];
         const out = [];
@@ -2238,18 +2344,20 @@
         for (const it of rawList) {
           let name = '';
           let price = 0;
+          let category = 'အထွေထွေ';
           if (typeof it === 'string') {
             name = it.trim();
             price = 0;
           } else if (it && typeof it === 'object') {
             name = String(it.name || '').trim();
             price = Math.max(0, Number(it.price) || 0);
+            category = String(it.category || '').trim() || 'အထွေထွေ';
           }
           if (!name) continue;
           const key = name.toLowerCase();
           if (seen.has(key)) continue;
           seen.add(key);
-          out.push({ name, price });
+          out.push({ name, price, category });
         }
         return out;
       }
@@ -2503,6 +2611,46 @@
         }
       }
 
+
+      function buildPaginationHtml(totalItems, currentPage, pageSize, prefix, sizeOptions) {
+        if (totalItems <= 0) return '';
+        const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+        const safePage = Math.min(Math.max(1, currentPage), totalPages);
+        const startIdx = (safePage - 1) * pageSize + 1;
+        const endIdx = Math.min(totalItems, safePage * pageSize);
+
+        const pages = [];
+        const windowRadius = 1;
+        for (let p = 1; p <= totalPages; p++) {
+          if (p === 1 || p === totalPages || (p >= safePage - windowRadius && p <= safePage + windowRadius)) {
+            pages.push(p);
+          } else if (pages[pages.length - 1] !== '...') {
+            pages.push('...');
+          }
+        }
+
+        const pageButtons = pages.map((p) => {
+          if (p === '...') return `<span style="padding:0 4px; color:var(--muted);">…</span>`;
+          return `<button type="button" class="page-btn ${p === safePage ? 'active' : ''}" data-page-prefix="${prefix}" data-page="${p}">${p}</button>`;
+        }).join('');
+
+        const optsHtml = (sizeOptions || [10, 20, 50])
+          .map((sz) => `<option value="${sz}" ${sz === pageSize ? 'selected' : ''}>${sz}/စာမျက်နှာ</option>`)
+          .join('');
+
+        return `
+          <div class="pagination-bar">
+            <span class="pagination-info">${startIdx}–${endIdx} / ${totalItems} (စာမျက်နှာ ${safePage}/${totalPages})</span>
+            <div class="pagination-controls">
+              <select class="page-size-select" data-page-size-prefix="${prefix}" aria-label="စာမျက်နှာအလိုက် အရေအတွက်">${optsHtml}</select>
+              <button type="button" class="page-btn" data-page-prefix="${prefix}" data-page="${safePage - 1}" ${safePage <= 1 ? 'disabled' : ''}>‹</button>
+              ${pageButtons}
+              <button type="button" class="page-btn" data-page-prefix="${prefix}" data-page="${safePage + 1}" ${safePage >= totalPages ? 'disabled' : ''}>›</button>
+            </div>
+          </div>
+        `;
+      }
+
       function renderGroupedList() {
         const container = document.getElementById('groupedListContainer');
         const filtered = getFilteredEntries();
@@ -2530,7 +2678,11 @@
           return;
         }
 
-        container.innerHTML = groups
+        const totalPages = Math.max(1, Math.ceil(groups.length / debtPageSize));
+        if (debtPage > totalPages) debtPage = totalPages;
+        const pageGroups = groups.slice((debtPage - 1) * debtPageSize, debtPage * debtPageSize);
+
+        container.innerHTML = pageGroups
           .map((grp) => {
             const isOpen = expandedPersons.has(grp.person) || searchQuery.trim().length > 0;
             const settled = grp.totalRemaining <= 0;
@@ -2619,7 +2771,8 @@
                     <div>
                       <div class="group-name">${escapeHtml(grp.person)}</div>
                       <div class="group-meta">
-                        <span class="badge">${grp.entries.length} ကြိမ်</span>${grp.entries[0] && grp.entries[0].phone ? `<span class="group-phone">${escapeHtml(grp.entries[0].phone)}</span>` : ``}
+                        <span class="badge">${grp.entries.length} ကြိမ်</span>
+                        <span class="badge">${new Set(grp.entries.map(e => (e.item || '').trim()).filter(Boolean)).size} မျိုး</span>${grp.entries[0] && grp.entries[0].phone ? `<span class="group-phone">${escapeHtml(grp.entries[0].phone)}</span>` : ``}
                         ${settled ? `<span class="badge settled">ကျေပြီး</span>` : ''}
                       </div>
                     </div>
@@ -2638,7 +2791,13 @@
 
                 <div class="group-drawer">
                   <div class="drawer-toolbar">
-                    <span class="drawer-caption">အသေးစိတ် မှတ်တမ်းများ (${grp.entries.length})</span>
+                    <span class="drawer-caption">အသေးစိတ် မှတ်တမ်းများ (${grp.entries.length}) · ${
+                        Array.from(grp.entries.reduce((m, e) => {
+                          const k = (e.item || 'ပစ္စည်း').trim() || 'ပစ္စည်း';
+                          m.set(k, (m.get(k) || 0) + (Number(e.qty) || 1));
+                          return m;
+                        }, new Map())).map(([k, q]) => `${escapeHtml(k)} (${q})`).join(', ')
+                      }</span>
                     <div class="drawer-actions">
                       <button type="button" class="btn btn-sm" data-action="add-for-person" data-person="${escapeHtml(grp.person)}">+ ထပ်ထည့်</button>
                       ${
@@ -2660,7 +2819,27 @@
             `;
           })
           .join('');
+
+        const pagEl = document.getElementById('debtPaginationBar');
+        if (pagEl) {
+          pagEl.innerHTML = buildPaginationHtml(groups.length, debtPage, debtPageSize, 'debt', [10, 20, 50]);
+        }
       }
+
+      document.getElementById('debtPaginationBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-page-prefix="debt"]');
+        if (!btn || btn.disabled) return;
+        debtPage = Math.max(1, Number(btn.getAttribute('data-page')) || 1);
+        renderGroupedList();
+        document.getElementById('listControls').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+      document.getElementById('debtPaginationBar').addEventListener('change', (e) => {
+        const sel = e.target.closest('[data-page-size-prefix="debt"]');
+        if (!sel) return;
+        debtPageSize = Number(sel.value) || 10;
+        debtPage = 1;
+        renderGroupedList();
+      });
 
       document.getElementById('groupedListContainer').addEventListener('click', (e) => {
         const toggleBtn = e.target.closest('[data-toggle-person]');
@@ -2959,9 +3138,19 @@
       });
 
       // Item Catalog CRUD
+      document.getElementById('catalogCategoryFilterRow').addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-cat-filter]');
+        if (!chip) return;
+        activeCatalogCategory = chip.getAttribute('data-cat-filter') || 'ALL';
+        catalogPage = 1;
+        editingCatalogIndex = null;
+        renderCatalogList();
+      });
+
       document.getElementById('openCatalogBtn').addEventListener('click', () => {
         quickAddReturnToDebt = false;
         editingCatalogIndex = null;
+        catalogPage = 1;
         document.getElementById('catalogError').textContent = '';
         document.getElementById('newCatalogItemInput').value = '';
         document.getElementById('newCatalogPriceInput').value = '';
@@ -2979,21 +3168,65 @@
         openModal('catalogModal');
       });
 
+      function getCategoryCounts() {
+        const map = new Map();
+        for (const it of items) {
+          const cat = (it.category || 'အထွေထွေ').trim() || 'အထွေထွေ';
+          map.set(cat, (map.get(cat) || 0) + 1);
+        }
+        return Array.from(map.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'my'));
+      }
+
       function renderCatalogList() {
         const listEl = document.getElementById('catalogList');
-        if (items.length === 0) {
-          listEl.innerHTML = `<div class="combo-empty">ပစ္စည်းစာရင်း မရှိသေးပါ။ အပေါ်တွင် ပစ္စည်းနှင့် တန်ဖိုး ထည့်ပါ။</div>`;
+        const sumEl = document.getElementById('catalogCategorySummary');
+        const filterRow = document.getElementById('catalogCategoryFilterRow');
+        const dl = document.getElementById('catalogCategoryDatalist');
+
+        const catCounts = getCategoryCounts();
+        if (dl) {
+          dl.innerHTML = catCounts.map(([c]) => `<option value="${escapeHtml(c)}"></option>`).join('');
+        }
+        if (sumEl) {
+          sumEl.innerHTML = catCounts.length
+            ? `အုပ်စု ${catCounts.length} ခု · ` + catCounts.map(([c, n]) => `${escapeHtml(c)}: ${n} မျိုး`).join(' · ')
+            : 'အုပ်စု မရှိသေးပါ';
+        }
+        if (filterRow) {
+          const chips = [`<button type="button" class="chip-btn ${activeCatalogCategory === 'ALL' ? 'active' : ''}" data-cat-filter="ALL" style="${activeCatalogCategory === 'ALL' ? 'background:var(--primary);color:#fff;border-color:var(--primary);' : ''}">အားလုံး (${items.length})</button>`];
+          for (const [c, n] of catCounts) {
+            const active = activeCatalogCategory === c;
+            chips.push(`<button type="button" class="chip-btn ${active ? 'active' : ''}" data-cat-filter="${escapeHtml(c)}" style="${active ? 'background:var(--primary);color:#fff;border-color:var(--primary);' : ''}">${escapeHtml(c)} (${n} မျိုး)</button>`);
+          }
+          filterRow.innerHTML = chips.join('');
+        }
+
+        const filteredPairs = items
+          .map((itemObj, origIdx) => ({ itemObj, origIdx }))
+          .filter(({ itemObj }) => activeCatalogCategory === 'ALL' || ((itemObj.category || 'အထွေထွေ').trim() || 'အထွေထွေ') === activeCatalogCategory);
+
+        if (filteredPairs.length === 0) {
+          listEl.innerHTML = `<div class="combo-empty">ပစ္စည်းစာရင်း မရှိသေးပါ။ အပေါ်တွင် ပစ္စည်း၊ အုပ်စုနှင့် တန်ဖိုး ထည့်ပါ။</div>`;
+          const catPagEl = document.getElementById('catalogPaginationBar');
+          if (catPagEl) catPagEl.innerHTML = '';
           return;
         }
 
-        listEl.innerHTML = items
-          .map((itemObj, idx) => {
+        const catTotalPages = Math.max(1, Math.ceil(filteredPairs.length / catalogPageSize));
+        if (catalogPage > catTotalPages) catalogPage = catTotalPages;
+        const catStart = (catalogPage - 1) * catalogPageSize;
+        const catSlice = filteredPairs.slice(catStart, catStart + catalogPageSize);
+
+        listEl.innerHTML = catSlice
+          .map(({ itemObj, origIdx: idx }) => {
+            const catName = (itemObj.category || 'အထွေထွေ').trim() || 'အထွေထွေ';
             if (editingCatalogIndex === idx) {
               return `
                 <div class="catalog-row">
                   <div class="catalog-edit-inputs">
                     <input type="text" class="input" id="editCatalogInput_${idx}" value="${escapeHtml(itemObj.name)}" placeholder="ပစ္စည်းအမည်" style="padding:6px 9px; font-size:0.86rem;" />
-                    <input type="number" class="input" id="editCatalogPrice_${idx}" value="${itemObj.price || ''}" min="0" step="any" placeholder="တန်ဖိုး" style="padding:6px 9px; font-size:0.86rem; max-width:120px;" />
+                    <input type="text" class="input" id="editCatalogCat_${idx}" value="${escapeHtml(catName)}" placeholder="အုပ်စု" style="padding:6px 9px; font-size:0.86rem; max-width:130px;" />
+                    <input type="number" class="input" id="editCatalogPrice_${idx}" value="${itemObj.price || ''}" min="0" step="any" placeholder="တန်ဖိုး" style="padding:6px 9px; font-size:0.86rem; max-width:110px;" />
                   </div>
                   <div class="catalog-actions">
                     <button type="button" class="btn btn-sm btn-primary" data-cat-save="${idx}">သိမ်း</button>
@@ -3007,6 +3240,7 @@
               <div class="catalog-row">
                 <div class="catalog-info">
                   <span class="catalog-name">${escapeHtml(itemObj.name)}</span>
+                  <span class="catalog-cat-badge">${escapeHtml(catName)}</span>
                   <span class="catalog-price-tag">${itemObj.price > 0 ? formatKyat(itemObj.price) : 'တန်ဖိုးမသတ်မှတ်'}</span>
                 </div>
                 <div class="catalog-actions">
@@ -3017,14 +3251,37 @@
             `;
           })
           .join('');
+
+        const catPagEl = document.getElementById('catalogPaginationBar');
+        if (catPagEl) {
+          catPagEl.innerHTML = buildPaginationHtml(filteredPairs.length, catalogPage, catalogPageSize, 'catalog', [12, 24, 50]);
+        }
       }
+
+      document.getElementById('catalogPaginationBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-page-prefix="catalog"]');
+        if (!btn || btn.disabled) return;
+        catalogPage = Math.max(1, Number(btn.getAttribute('data-page')) || 1);
+        editingCatalogIndex = null;
+        renderCatalogList();
+      });
+      document.getElementById('catalogPaginationBar').addEventListener('change', (e) => {
+        const sel = e.target.closest('[data-page-size-prefix="catalog"]');
+        if (!sel) return;
+        catalogPageSize = Number(sel.value) || 12;
+        catalogPage = 1;
+        editingCatalogIndex = null;
+        renderCatalogList();
+      });
 
       document.getElementById('addCatalogItemForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const nameInput = document.getElementById('newCatalogItemInput');
+        const catInput = document.getElementById('newCatalogCategoryInput');
         const priceInput = document.getElementById('newCatalogPriceInput');
         const errEl = document.getElementById('catalogError');
         const name = nameInput.value.trim();
+        const category = (catInput ? catInput.value.trim() : '') || 'အထွေထွေ';
         const price = Math.max(0, Number(priceInput.value) || 0);
 
         if (!name) {
@@ -3036,9 +3293,10 @@
           return;
         }
 
-        items.push({ name, price });
+        items.push({ name, price, category });
         saveItems();
         nameInput.value = '';
+        if (catInput) catInput.value = '';
         priceInput.value = '';
         errEl.textContent = '';
         renderCatalogList();
@@ -3075,9 +3333,11 @@
         if (saveBtn) {
           const idx = Number(saveBtn.getAttribute('data-cat-save'));
           const nameInp = document.getElementById(`editCatalogInput_${idx}`);
+          const catInp = document.getElementById(`editCatalogCat_${idx}`);
           const priceInp = document.getElementById(`editCatalogPrice_${idx}`);
           const errEl = document.getElementById('catalogError');
           const nextName = (nameInp ? nameInp.value : '').trim();
+          const nextCat = (catInp ? catInp.value.trim() : '') || 'အထွေထွေ';
           const nextPrice = Math.max(0, Number(priceInp ? priceInp.value : 0) || 0);
 
           if (!nextName) {
@@ -3089,7 +3349,7 @@
             return;
           }
 
-          items[idx] = { name: nextName, price: nextPrice };
+          items[idx] = { name: nextName, price: nextPrice, category: nextCat };
           saveItems();
           editingCatalogIndex = null;
           errEl.textContent = '';
@@ -3358,6 +3618,7 @@
       // Filter pills
       function setActivePill(filter) {
         activeFilter = filter;
+        debtPage = 1;
         document.querySelectorAll('.pill').forEach((p) => {
           p.classList.toggle('active', p.getAttribute('data-filter') === filter);
         });
@@ -3370,21 +3631,25 @@
 
       document.getElementById('searchInput').addEventListener('input', (e) => {
         searchQuery = e.target.value;
+        debtPage = 1;
         renderGroupedList();
       });
 
       document.getElementById('dateFrom').addEventListener('change', (e) => {
         dateFrom = e.target.value;
+        debtPage = 1;
         renderGroupedList();
       });
 
       document.getElementById('dateTo').addEventListener('change', (e) => {
         dateTo = e.target.value;
+        debtPage = 1;
         renderGroupedList();
       });
 
       document.getElementById('sortSelect').addEventListener('change', (e) => {
         sortBy = e.target.value;
+        debtPage = 1;
         renderGroupedList();
       });
 
@@ -3654,7 +3919,7 @@
         }
 
         const top = rows[0];
-        sumEl.textContent = `အကြွေးအများဆုံး: ${top.name} (${formatKyat(top.remaining)}) · စုစုပေါင်း ကျန်ငွေ ${formatKyat(grandRem)}`;
+        sumEl.textContent = `စုစုပေါင်း ${rows.length} မျိုး · အများဆုံး: ${top.name} (${formatKyat(top.remaining)}) · ကျန်ငွေ ${formatKyat(grandRem)}`;
 
         listEl.innerHTML = rows.map((r, idx) => {
           const pct = grandRem > 0 ? Math.round((r.remaining / grandRem) * 100) : 0;
