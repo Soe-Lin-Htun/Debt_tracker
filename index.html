@@ -1959,6 +1959,20 @@
       }
     }
 
+
+    .auto-note-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.72rem; font-weight: 700; color: var(--primary);
+      background: var(--primary-soft); border: 1px solid var(--border);
+      padding: 1px 8px; border-radius: 999px; cursor: pointer;
+    }
+    .auto-note-badge:hover {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+    .note-label-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
   </style>
 </head>
 <body>
@@ -2258,8 +2272,11 @@
 
 
           <div class="field">
-            <label for="noteInput">မှတ်ချက် (ရွေးချယ်ရန်)</label>
-            <textarea class="input" id="noteInput" rows="2" placeholder="မှတ်ချက်..." style="height:auto; min-height:64px; resize:vertical; line-height:1.45;"></textarea>
+            <div class="note-label-row">
+              <label for="noteInput">မှတ်ချက် (Auto Note)</label>
+              <button type="button" class="auto-note-badge" id="regenAutoNoteBtn" title="ပစ္စည်းစာရင်းအတိုင်း Auto Note ပြန်ထည့်ရန်">↻ Auto ပြန်ထည့်</button>
+            </div>
+            <textarea class="input" id="noteInput" rows="2" placeholder="ပစ္စည်းရွေးတာနဲ့ အလိုအလျောက် မှတ်ပေးပါမည်..." style="height:auto; min-height:64px; resize:vertical; line-height:1.45;"></textarea>
           </div>
 
           <div class="error-text" id="debtFormError"></div>
@@ -3470,6 +3487,60 @@
       const amountInput = document.getElementById('amountInput');
       const calcPreview = document.getElementById('calcPreview');
 
+      const noteInput = document.getElementById('noteInput');
+      let noteManuallyEdited = false;
+
+      function buildAutoNoteText() {
+        const parts = [];
+        if (Array.isArray(debtCart) && debtCart.length > 0) {
+          for (const c of debtCart) {
+            parts.push(
+              c.unitPrice > 0
+                ? `${c.item} (${c.qty} × ${Number(c.unitPrice).toLocaleString('en-US')} = ${formatKyat(c.amount)})`
+                : `${c.item} × ${c.qty}`
+            );
+          }
+        }
+        const currentItem = itemComboInput.value.trim();
+        const qty = Number(qtyInput.value) || 1;
+        const unitPrice = Number(unitPriceInput.value) || 0;
+        const total = Number(amountInput.value) || (unitPrice > 0 ? unitPrice * qty : 0);
+
+        if (currentItem) {
+          if (unitPrice > 0 && qty > 0) {
+            parts.push(`${currentItem} (${qty} × ${unitPrice.toLocaleString('en-US')} = ${formatKyat(unitPrice * qty)})`);
+          } else if (total > 0) {
+            parts.push(`${currentItem} × ${qty} (${formatKyat(total)})`);
+          } else {
+            parts.push(`${currentItem} × ${qty}`);
+          }
+        }
+        return parts.join(', ');
+      }
+
+      function applyAutoNote(force = false) {
+        if (!noteInput) return;
+        if (noteManuallyEdited && !force) return;
+        const generated = buildAutoNoteText();
+        if (generated) {
+          noteInput.value = generated;
+        }
+      }
+
+      if (noteInput) {
+        noteInput.addEventListener('input', () => {
+          noteManuallyEdited = noteInput.value.trim().length > 0;
+        });
+      }
+
+      const regenAutoNoteBtn = document.getElementById('regenAutoNoteBtn');
+      if (regenAutoNoteBtn) {
+        regenAutoNoteBtn.addEventListener('click', () => {
+          noteManuallyEdited = false;
+          applyAutoNote(true);
+        });
+      }
+
       function recalcTotalFromUnitAndQty() {
         const price = Number(unitPriceInput.value) || 0;
         const qty = Number(qtyInput.value) || 0;
@@ -3481,12 +3552,14 @@
         } else {
           calcPreview.classList.remove('visible');
         }
+        applyAutoNote(false);
       }
 
       unitPriceInput.addEventListener('input', recalcTotalFromUnitAndQty);
       qtyInput.addEventListener('input', recalcTotalFromUnitAndQty);
       amountInput.addEventListener('input', () => {
         calcPreview.classList.remove('visible');
+        applyAutoNote(false);
       });
 
       document.getElementById('openAddDebtBtn').addEventListener('click', () => openDebtModal());
@@ -3510,6 +3583,7 @@
           document.getElementById('dateInput').value = entry.date || todayStr();
           document.getElementById('timeInput').value = entry.time || nowTimeStr();
           document.getElementById('noteInput').value = entry.note || '';
+          noteManuallyEdited = Boolean((entry.note || '').trim());
           if (entry.unitPrice > 0 && entry.qty > 0) {
             calcPreview.textContent = `${Number(entry.unitPrice).toLocaleString('en-US')} × ${entry.qty} = ${formatKyat(entry.amount)}`;
             calcPreview.classList.add('visible');
@@ -3525,6 +3599,7 @@
           document.getElementById('dateInput').value = todayStr();
           document.getElementById('timeInput').value = nowTimeStr();
           document.getElementById('noteInput').value = '';
+          noteManuallyEdited = false;
         }
         debtCart = [];
         renderDebtCart();
@@ -3604,6 +3679,7 @@
         unitPriceInput.value = pickedPrice > 0 ? pickedPrice : '';
         if (!qtyInput.value || Number(qtyInput.value) <= 0) qtyInput.value = '1';
         recalcTotalFromUnitAndQty();
+        applyAutoNote(false);
         itemComboList.classList.remove('open');
       });
 
@@ -4215,6 +4291,7 @@
         qtyInput.value = '1';
         calcPreview.classList.remove('visible');
         renderDebtCart();
+        applyAutoNote(false);
       });
 
       document.getElementById('debtCartList').addEventListener('click', (e) => {
