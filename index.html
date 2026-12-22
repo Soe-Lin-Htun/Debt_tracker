@@ -785,7 +785,7 @@
 
 
     /* v17 Final Clean Polish */
-    .header-sub { display: none !important; }
+    .header-sub { display: flex !important; margin-top: 2px !important; }
     .io-section { border-radius: 14px !important; box-shadow: var(--shadow-xs) !important; }
     .group-card { border-radius: 14px !important; box-shadow: var(--shadow-xs) !important; }
     .toolbar { border-radius: 14px !important; box-shadow: var(--shadow-xs) !important; }
@@ -1959,6 +1959,95 @@
       }
     }
 
+  
+    .auth-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+    .auth-user-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .auth-email {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 260px;
+    }
+    .auth-gate-card {
+      width: 100%;
+      max-width: 420px;
+      margin: 48px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .auth-gate-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .auth-gate-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .auth-tabs {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .auth-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+    }
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
   </style>
 </head>
 <body>
@@ -1979,6 +2068,37 @@
       </div>
     </div>
   </nav>
+
+  
+  <!-- Private Login Gate (shown when signed out) -->
+  <div id="authGateWrap" style="display:none; padding: 16px;">
+    <div class="auth-gate-card">
+      <div class="auth-gate-title">အကြွေးစာရင်း — Account ဝင်ရန်</div>
+      <div class="auth-gate-sub">သင့်ဒေတာကို သင့် Account တစ်ခုတည်းသာ ကြည့်နိုင်၊ ပြင်နိုင်အောင် Firebase Auth ဖြင့် ချိတ်ဆက်ထားပါသည်။</div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="authTabLogin" data-auth-mode="login">Login ဝင်ရန်</button>
+        <button type="button" class="auth-tab" id="authTabSignup" data-auth-mode="signup">Account အသစ်ဆောက်</button>
+      </div>
+
+      <form id="authEmailForm" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="field">
+          <label for="authEmailInput">Email</label>
+          <input type="email" class="input" id="authEmailInput" required placeholder="name@example.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="authPasswordInput">Password</label>
+          <input type="password" class="input" id="authPasswordInput" required minlength="6" placeholder="အနည်းဆုံး ၆ လုံး" autocomplete="current-password" />
+        </div>
+        <div class="error-text" id="authErrorText"></div>
+        <button type="submit" class="btn btn-primary" id="authEmailSubmitBtn">Login ဝင်မည်</button>
+      </form>
+
+      <div class="auth-divider">သို့မဟုတ်</div>
+
+      <button type="button" class="btn" id="authGoogleBtn">Google ဖြင့် ဝင်မည်</button>
+    </div>
+  </div>
 
   <div class="app">
     <!-- Header -->
@@ -4413,6 +4533,364 @@
         }, true);
       })();
 
+      // Firebase Auth + Per-User Firestore Sync + Analytics
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyBuT7EVnq7s2T_r4a0WaJiuw8qdw3vx1NI",
+        authDomain: "debttracker-14142.firebaseapp.com",
+        projectId: "debttracker-14142",
+        storageBucket: "debttracker-14142.firebasestorage.app",
+        messagingSenderId: "1018361657443",
+        appId: "1:1018361657443:web:587c92ed945da3a4ca6056",
+        measurementId: "G-4L4L7E8DXE"
+      };
+
+      const cloudState = {
+        ready: false,
+        connected: false,
+        syncing: false,
+        user: null,
+        auth: null,
+        authApi: null,
+        db: null,
+        docRef: null,
+        firestoreApi: null,
+        unsubscribe: null,
+        saveTimer: null,
+        authMode: 'login'
+      };
+
+      function getUserStorageKeys(uid) {
+        return {
+          debtsKey: `${DEBTS_KEY}__${uid}`,
+          itemsKey: `${ITEMS_KEY}__${uid}`
+        };
+      }
+
+      function setCloudStatusBadge(text, tone) {
+        const sub = document.querySelector('.header-sub');
+        if (!sub) return;
+        let badge = document.getElementById('firebaseSyncBadge');
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.id = 'firebaseSyncBadge';
+          badge.className = 'clock-pill';
+          badge.style.cursor = 'pointer';
+          badge.title = 'Firebase Cloud Sync အခြေအနေ (နှိပ်၍ ပြန်ချိတ်ရန်)';
+          badge.addEventListener('click', () => {
+            if (cloudState.user) syncForCurrentUser(true);
+          });
+          sub.appendChild(badge);
+        }
+        badge.textContent = text;
+        if (tone === 'ok') {
+          badge.style.color = 'var(--success)';
+          badge.style.borderColor = 'var(--success-border)';
+          badge.style.background = 'var(--success-soft)';
+        } else if (tone === 'warn') {
+          badge.style.color = 'var(--warning)';
+          badge.style.borderColor = 'var(--warning-border)';
+          badge.style.background = 'var(--warning-soft)';
+        } else {
+          badge.style.color = 'var(--text-secondary)';
+          badge.style.borderColor = 'var(--border)';
+          badge.style.background = 'var(--surface-subtle)';
+        }
+      }
+
+      function ensureAuthBar(user) {
+        const appEl = document.querySelector('.app');
+        if (!appEl) return;
+        let bar = document.getElementById('authSessionBar');
+        if (!bar) {
+          bar = document.createElement('div');
+          bar.id = 'authSessionBar';
+          bar.className = 'auth-bar';
+          bar.innerHTML = `
+            <div class="auth-user-info">
+              <span>Account:</span>
+              <span class="auth-email" id="authSessionEmail"></span>
+            </div>
+            <button type="button" class="btn btn-sm" id="authLogoutBtn">ထွက်ရန်</button>
+          `;
+          appEl.insertBefore(bar, appEl.firstChild);
+          document.getElementById('authLogoutBtn').addEventListener('click', async () => {
+            if (!cloudState.auth || !cloudState.authApi) return;
+            try {
+              if (cloudState.unsubscribe) {
+                try { cloudState.unsubscribe(); } catch {}
+                cloudState.unsubscribe = null;
+              }
+              cloudState.connected = false;
+              await cloudState.authApi.signOut(cloudState.auth);
+              showToast('Account မှ ထွက်ပြီးပါပြီ။');
+            } catch (err) {
+              showToast('ထွက်၍ မရပါ။');
+            }
+          });
+        }
+        const emailEl = document.getElementById('authSessionEmail');
+        if (emailEl) emailEl.textContent = user.email || user.uid;
+      }
+
+      function setAuthenticatedView(user) {
+        const gate = document.getElementById('authGateWrap');
+        const appEl = document.querySelector('.app');
+        if (user) {
+          if (gate) gate.style.display = 'none';
+          if (appEl) appEl.style.display = '';
+          ensureAuthBar(user);
+        } else {
+          if (gate) gate.style.display = '';
+          if (appEl) appEl.style.display = 'none';
+        }
+      }
+
+      async function pushCloudSnapshotNow() {
+        if (!cloudState.user || !cloudState.connected || !cloudState.docRef) return;
+        try {
+          cloudState.syncing = true;
+          setCloudStatusBadge('Firebase: Saving...', 'warn');
+          const { setDoc, serverTimestamp } = cloudState.firestoreApi;
+          await setDoc(cloudState.docRef, {
+            ownerUid: cloudState.user.uid,
+            debts,
+            items,
+            updatedAt: serverTimestamp(),
+            updatedAtIso: new Date().toISOString()
+          }, { merge: false });
+          cloudState.syncing = false;
+          setCloudStatusBadge('Firebase: Synced', 'ok');
+        } catch (err) {
+          cloudState.syncing = false;
+          console.warn('Firebase push failed:', err);
+          setCloudStatusBadge('Firebase: Rules/Error', 'warn');
+        }
+      }
+
+      function scheduleCloudPush() {
+        if (!cloudState.user || !cloudState.connected || !cloudState.docRef) return;
+        clearTimeout(cloudState.saveTimer);
+        cloudState.saveTimer = setTimeout(pushCloudSnapshotNow, 350);
+      }
+
+      const origSaveDebts = saveDebts;
+      saveDebts = function () {
+        origSaveDebts();
+        if (cloudState.user) {
+          try {
+            const keys = getUserStorageKeys(cloudState.user.uid);
+            localStorage.setItem(keys.debtsKey, JSON.stringify(debts));
+          } catch {}
+        }
+        scheduleCloudPush();
+      };
+
+      const origSaveItems = saveItems;
+      saveItems = function () {
+        origSaveItems();
+        if (cloudState.user) {
+          try {
+            const keys = getUserStorageKeys(cloudState.user.uid);
+            localStorage.setItem(keys.itemsKey, JSON.stringify(items));
+          } catch {}
+        }
+        scheduleCloudPush();
+      };
+
+      async function syncForCurrentUser(manualRetry = false) {
+        const user = cloudState.user;
+        if (!user || !cloudState.db || !cloudState.firestoreApi) return;
+        if (!navigator.onLine) {
+          setCloudStatusBadge('Firebase: Offline', 'warn');
+          return;
+        }
+        try {
+          setCloudStatusBadge(manualRetry ? 'Firebase: Reconnecting...' : 'Firebase: Syncing...', 'warn');
+          const fsMod = cloudState.firestoreApi;
+          const docRef = fsMod.doc(cloudState.db, 'users', user.uid, 'debt_tracker', 'workspace');
+          cloudState.docRef = docRef;
+          cloudState.connected = true;
+
+          if (cloudState.unsubscribe) {
+            try { cloudState.unsubscribe(); } catch {}
+            cloudState.unsubscribe = null;
+          }
+
+          // Load per-user local cache first
+          const keys = getUserStorageKeys(user.uid);
+          const localDebts = normalizeDebts(loadJson(keys.debtsKey, []));
+          const localItems = normalizeItems(loadJson(keys.itemsKey, []));
+          if (localDebts.length > 0) debts = localDebts;
+          if (localItems.length > 0) items = localItems;
+          renderAll();
+
+          const snap = await fsMod.getDoc(docRef);
+          if (snap.exists()) {
+            const data = snap.data() || {};
+            const remoteDebts = normalizeDebts(data.debts || []);
+            const remoteItems = normalizeItems(data.items || []);
+            if (remoteDebts.length > 0 || remoteItems.length > 0) {
+              debts = remoteDebts;
+              if (remoteItems.length > 0) items = remoteItems;
+              origSaveDebts();
+              origSaveItems();
+              try {
+                localStorage.setItem(keys.debtsKey, JSON.stringify(debts));
+                localStorage.setItem(keys.itemsKey, JSON.stringify(items));
+              } catch {}
+              renderAll();
+            } else if (debts.length > 0 || items.length > 0) {
+              await pushCloudSnapshotNow();
+            }
+          } else if (debts.length > 0 || items.length > 0) {
+            await pushCloudSnapshotNow();
+          }
+
+          cloudState.unsubscribe = fsMod.onSnapshot(docRef, (docSnap) => {
+            if (!docSnap.exists() || docSnap.metadata.hasPendingWrites) return;
+            const data = docSnap.data() || {};
+            const nextDebts = normalizeDebts(data.debts || []);
+            const nextItems = normalizeItems(data.items || []);
+            if (JSON.stringify(nextDebts) !== JSON.stringify(debts) || (nextItems.length > 0 && JSON.stringify(nextItems) !== JSON.stringify(items))) {
+              debts = nextDebts;
+              if (nextItems.length > 0) items = nextItems;
+              origSaveDebts();
+              origSaveItems();
+              try {
+                localStorage.setItem(keys.debtsKey, JSON.stringify(debts));
+                localStorage.setItem(keys.itemsKey, JSON.stringify(items));
+              } catch {}
+              renderAll();
+            }
+            setCloudStatusBadge('Firebase: Synced', 'ok');
+          }, (err) => {
+            console.warn('Firebase snapshot error:', err);
+            setCloudStatusBadge('Firebase: Rules/Error', 'warn');
+          });
+
+          setCloudStatusBadge('Firebase: Synced', 'ok');
+          if (manualRetry) showToast('Firebase Cloud Sync ချိတ်ဆက်ပြီးပါပြီ။');
+        } catch (err) {
+          cloudState.connected = false;
+          console.warn('User sync error:', err);
+          setCloudStatusBadge('Firebase: Local Only', 'warn');
+        }
+      }
+
+      function wireAuthForm() {
+        const loginTab = document.getElementById('authTabLogin');
+        const signupTab = document.getElementById('authTabSignup');
+        const submitBtn = document.getElementById('authEmailSubmitBtn');
+        const errEl = document.getElementById('authErrorText');
+        const form = document.getElementById('authEmailForm');
+        const googleBtn = document.getElementById('authGoogleBtn');
+
+        function setMode(mode) {
+          cloudState.authMode = mode;
+          loginTab.classList.toggle('active', mode === 'login');
+          signupTab.classList.toggle('active', mode === 'signup');
+          submitBtn.textContent = mode === 'signup' ? 'Account ဆောက်မည်' : 'Login ဝင်မည်';
+          errEl.textContent = '';
+        }
+        loginTab.addEventListener('click', () => setMode('login'));
+        signupTab.addEventListener('click', () => setMode('signup'));
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          errEl.textContent = '';
+          const email = document.getElementById('authEmailInput').value.trim();
+          const pw = document.getElementById('authPasswordInput').value;
+          if (!cloudState.auth || !cloudState.authApi) return;
+          try {
+            submitBtn.disabled = true;
+            if (cloudState.authMode === 'signup') {
+              await cloudState.authApi.createUserWithEmailAndPassword(cloudState.auth, email, pw);
+            } else {
+              await cloudState.authApi.signInWithEmailAndPassword(cloudState.auth, email, pw);
+            }
+          } catch (err) {
+            errEl.textContent = (err && err.message) ? err.message : 'Login / Sign up မအောင်မြင်ပါ။';
+          } finally {
+            submitBtn.disabled = false;
+          }
+        });
+
+        googleBtn.addEventListener('click', async () => {
+          errEl.textContent = '';
+          if (!cloudState.auth || !cloudState.authApi) return;
+          try {
+            const provider = new cloudState.authApi.GoogleAuthProvider();
+            await cloudState.authApi.signInWithPopup(cloudState.auth, provider);
+          } catch (err) {
+            errEl.textContent = (err && err.message) ? err.message : 'Google Login မအောင်မြင်ပါ။';
+          }
+        });
+      }
+
+      async function initFirebaseAuthAndSync() {
+        wireAuthForm();
+        setAuthenticatedView(null);
+
+        const headerSubEl = document.querySelector('.header-sub');
+        if (headerSubEl) {
+          headerSubEl.style.display = 'flex';
+          const clockEl = document.getElementById('localClockBar');
+          if (clockEl) clockEl.style.display = 'none';
+        }
+
+        try {
+          const [appMod, authMod, fsMod, anMod] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js').catch(() => null)
+          ]);
+
+          const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(FIREBASE_CONFIG);
+          if (anMod && typeof anMod.isSupported === 'function') {
+            anMod.isSupported().then((ok) => {
+              if (ok) {
+                try { anMod.getAnalytics(app); } catch {}
+              }
+            }).catch(() => {});
+          }
+
+          const auth = authMod.getAuth(app);
+          const db = fsMod.getFirestore(app);
+          cloudState.auth = auth;
+          cloudState.authApi = authMod;
+          cloudState.db = db;
+          cloudState.firestoreApi = fsMod;
+          cloudState.ready = true;
+
+          authMod.onAuthStateChanged(auth, async (user) => {
+            cloudState.user = user || null;
+            if (!user) {
+              if (cloudState.unsubscribe) {
+                try { cloudState.unsubscribe(); } catch {}
+                cloudState.unsubscribe = null;
+              }
+              cloudState.connected = false;
+              debts = [];
+              setAuthenticatedView(null);
+              return;
+            }
+            setAuthenticatedView(user);
+            setCloudStatusBadge('Firebase: Init...', 'warn');
+            await syncForCurrentUser(false);
+          });
+
+          window.addEventListener('online', () => {
+            if (cloudState.user) syncForCurrentUser(false);
+          });
+        } catch (err) {
+          console.warn('Firebase Auth init failed:', err);
+          const errEl = document.getElementById('authErrorText');
+          if (errEl) errEl.textContent = 'Firebase SDK ချိတ်ဆက်၍ မရပါ။ Internet / GitHub Pages HTTPS စစ်ဆေးပါ။';
+        }
+      }
+
+      initFirebaseAuthAndSync();
       saveItems();
       renderAll();
     })();
